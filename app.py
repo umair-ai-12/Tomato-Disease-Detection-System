@@ -1,6 +1,7 @@
 import os
 import io
 import hashlib
+import urllib.request
 import streamlit as st
 import numpy as np
 from PIL import Image
@@ -26,7 +27,7 @@ MODEL_DIR = os.path.join(BASE, "models")
 VALIDATION_THRESHOLD = 0.55
 ROOT_CONFIDENCE_THRESHOLD = 0.25
 
-APP_BUILD_ID = "TOMATO-PREMIUM-UI-2026-12-27-V3"
+APP_BUILD_ID = "TOMATO-PREMIUM-UI-2026-12-27-V4"
 
 
 # =========================================================
@@ -663,13 +664,6 @@ div[data-testid="stImage"] img {{
     margin-bottom: 10px;
 }}
 
-.part-card img {{
-    width: 100%;
-    height: 145px;
-    object-fit: cover;
-    display: block;
-}}
-
 .part-card-title {{
     padding: 12px 5px;
     color: white;
@@ -861,18 +855,57 @@ def show_header():
     )
 
 
+# =========================================================
+# PART IMAGE LOADER
+# =========================================================
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_part_image(image_url):
+    """
+    Download the plant-part image on the Streamlit server.
+    Displaying downloaded image bytes with st.image avoids
+    browser-side loading problems with external HTML img tags.
+    """
+    request = urllib.request.Request(
+        image_url,
+        headers={
+            "User-Agent": "Mozilla/5.0"
+        }
+    )
+
+    with urllib.request.urlopen(request, timeout=20) as response:
+        image_bytes = response.read()
+
+    # Verify that the downloaded content is a valid image.
+    Image.open(io.BytesIO(image_bytes)).verify()
+
+    return image_bytes
+
+
 def show_part_card(part, emoji, description):
     image_url = PART_IMAGES[part]
 
+    st.markdown('<div class="part-card">', unsafe_allow_html=True)
+
+    try:
+        image_bytes = load_part_image(image_url)
+        st.image(
+            image_bytes,
+            use_container_width=True
+        )
+    except Exception:
+        st.warning(f"Unable to load {part} image. Please check your internet connection.")
+
     st.markdown(
         f"""
-        <div class="part-card">
-            <img src="{image_url}" alt="{part}">
-            <div class="part-card-title">{emoji} {part}</div>
+        <div class="part-card-title">
+            {emoji} {part}
         </div>
         """,
         unsafe_allow_html=True
     )
+
+    st.markdown('</div>', unsafe_allow_html=True)
 
 
 # =========================================================
@@ -1365,7 +1398,6 @@ elif st.session_state.page == "result":
 
     with result_col:
 
-        # Disease name in its own separate box
         st.markdown(
             f"""
             <div class="result-panel">
@@ -1376,7 +1408,6 @@ elif st.session_state.page == "result":
             unsafe_allow_html=True
         )
 
-        # Confidence score and percentage in one separate box
         safe_confidence = min(max(confidence, 0.0), 100.0)
 
         st.markdown(
@@ -1395,7 +1426,6 @@ elif st.session_state.page == "result":
             unsafe_allow_html=True
         )
 
-        # Disease explanation in its own separate box
         st.markdown(
             f"""
             <div class="result-panel">
