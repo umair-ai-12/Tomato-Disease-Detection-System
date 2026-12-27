@@ -22,7 +22,7 @@ st.set_page_config(
 BASE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE, "models")
 
-VALIDATION_THRESHOLD = 0.95
+VALIDATION_THRESHOLD = 0.55
 ROOT_CONFIDENCE_THRESHOLD = 0.25
 
 APP_BUILD_ID = "TOMATO-APP-2026-12-27"
