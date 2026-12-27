@@ -1,4 +1,3 @@
-```python
 import os
 import io
 import hashlib
@@ -979,4 +978,3 @@ st.caption(
     "Tomato Disease Detection System | "
     "AI-Based Plant Disease Classification"
 )
-```
