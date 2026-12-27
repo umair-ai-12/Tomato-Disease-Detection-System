@@ -23,14 +23,14 @@ st.set_page_config(
 BASE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE, "models")
 
-# A score below 90% MUST be rejected.
-VALIDATION_THRESHOLD = 0.90
-
+VALIDATION_THRESHOLD = 0.95
 ROOT_CONFIDENCE_THRESHOLD = 0.25
+
+APP_BUILD_ID = "TOMATO-APP-2026-12-27"
 
 
 # =========================================================
-# MODEL CLASSES
+# CLASS NAMES
 # =========================================================
 
 LEAF_CLASSES = [
@@ -79,57 +79,69 @@ ROOT_CLASSES = {
 
 TEXT = {
     "English": {
-        "subtitle": "AI-powered tomato plant disease detection system",
+        "title": "Tomato Disease Detection System",
+        "subtitle": "Upload or capture a tomato plant image to detect diseases.",
         "upload": "Upload Image",
         "camera": "Camera",
-        "select_image": "Choose your tomato plant image",
+        "preview": "Uploaded Image",
         "validate": "Validate Image",
+        "validating": "Validating image...",
         "valid": "Tomato plant image accepted.",
-        "invalid": "This is a non-tomato image, please upload correct image.",
-        "part": "Which part of the tomato plant is shown in this image?",
+        "invalid": "This is a non-tomato image. Please upload a correct tomato plant image.",
+        "score": "Tomato Validation Score",
+        "part_question": "Which part of the tomato plant is shown in this image?",
         "leaf": "Leaf",
         "fruit": "Fruit",
         "stem": "Stem",
         "root": "Root",
+        "stem_unavailable": "Stem disease detection is currently unavailable.",
+        "continue": "Continue",
         "detect": "Detect Disease",
-        "unavailable": "Stem detection is unavailable because no Stem model has been trained.",
+        "detecting": "Detecting disease...",
         "disease": "Disease Name",
         "confidence": "Confidence Score",
         "reason": "Why does this disease occur?",
-        "validating": "Validating image...",
-        "analysing": "Analysing image...",
-        "new_image": "Choose Another Image",
-        "error": "An error occurred",
-        "no_root": "No root disease was detected. Please try a clearer image.",
-        "not_available": "Disease information is not available.",
-        "footer": "Academic AI Project | Tomato Disease Detection System"
+        "new_image": "Upload New Image",
+        "select_image": "Please upload or capture an image first.",
+        "select_part": "Please select a plant part.",
+        "error": "Something went wrong while processing the image.",
+        "model_error": "Unable to load the required models.",
+        "language": "Language",
+        "healthy": "Healthy",
+        "unknown": "Unknown"
     },
 
-    "اردو": {
-        "subtitle": "مصنوعی ذہانت کے ذریعے ٹماٹر کی بیماریوں کی شناخت",
-        "upload": "تصویر اپ لوڈ کریں",
+    "Urdu": {
+        "title": "ٹماٹر کی بیماریوں کی شناخت کا نظام",
+        "subtitle": "بیماری کی شناخت کے لیے ٹماٹر کے پودے کی تصویر اپلوڈ کریں یا کیمرے سے لیں۔",
+        "upload": "تصویر اپلوڈ کریں",
         "camera": "کیمرہ",
-        "select_image": "ٹماٹر کے پودے کی تصویر منتخب کریں",
+        "preview": "اپلوڈ کی گئی تصویر",
         "validate": "تصویر کی تصدیق کریں",
-        "valid": "ٹماٹر کے پودے کی تصویر قبول ہوگئی۔",
-        "invalid": "یہ ٹماٹر کے پودے کی تصویر نہیں ہے، براہِ کرم درست تصویر اپ لوڈ کریں۔",
-        "part": "تصویر میں ٹماٹر کے پودے کا کون سا حصہ ہے؟",
+        "validating": "تصویر کی تصدیق کی جا رہی ہے...",
+        "valid": "ٹماٹر کے پودے کی تصویر درست ہے۔",
+        "invalid": "یہ ٹماٹر کے پودے کی تصویر نہیں ہے۔ براہِ کرم درست تصویر اپلوڈ کریں۔",
+        "score": "ٹماٹر کی تصدیق کا اسکور",
+        "part_question": "اس تصویر میں ٹماٹر کے پودے کا کون سا حصہ موجود ہے؟",
         "leaf": "پتا",
         "fruit": "پھل",
         "stem": "تنا",
         "root": "جڑ",
+        "stem_unavailable": "تنے کی بیماریوں کی شناخت فی الحال دستیاب نہیں ہے۔",
+        "continue": "آگے بڑھیں",
         "detect": "بیماری کی شناخت کریں",
-        "unavailable": "تنے کی شناخت دستیاب نہیں کیونکہ اس کے لیے ماڈل تربیت یافتہ نہیں۔",
+        "detecting": "بیماری کی شناخت کی جا رہی ہے...",
         "disease": "بیماری کا نام",
         "confidence": "اعتماد کا اسکور",
-        "reason": "یہ بیماری کیوں پیدا ہوتی ہے؟",
-        "validating": "تصویر کی تصدیق کی جا رہی ہے...",
-        "analysing": "تصویر کا تجزیہ کیا جا رہا ہے...",
-        "new_image": "نئی تصویر منتخب کریں",
-        "error": "خرابی پیش آگئی",
-        "no_root": "جڑ کی کوئی بیماری شناخت نہیں ہوئی۔ زیادہ واضح تصویر آزمائیں۔",
-        "not_available": "اس بیماری کی وجہ سے متعلق معلومات دستیاب نہیں۔",
-        "footer": "تعلیمی مصنوعی ذہانت کا منصوبہ | ٹماٹر کی بیماریوں کی شناخت"
+        "reason": "یہ بیماری کیوں ہوتی ہے؟",
+        "new_image": "نئی تصویر اپلوڈ کریں",
+        "select_image": "براہِ کرم پہلے تصویر اپلوڈ کریں یا کیمرے سے لیں۔",
+        "select_part": "براہِ کرم پودے کا حصہ منتخب کریں۔",
+        "error": "تصویر پر کارروائی کرتے ہوئے مسئلہ پیش آیا۔",
+        "model_error": "ضروری ماڈلز لوڈ نہیں ہو سکے۔",
+        "language": "زبان",
+        "healthy": "صحت مند",
+        "unknown": "نامعلوم"
     }
 }
 
@@ -139,23 +151,37 @@ TEXT = {
 # =========================================================
 
 DISPLAY_NAMES = {
-    "Blossom_end_rot": ("Blossom-end Rot", "پھول والے سرے کا سڑاؤ"),
-    "Early_Blight": ("Early Blight", "ابتدائی جھلساؤ"),
-    "Late_Blight": ("Late Blight", "پچھیتی جھلساؤ"),
-    "fusarium_crown_rot": ("Fusarium Crown Rot", "فیوزیریم سے نچلے تنے کا سڑاؤ"),
-    "fusarium_wilt": ("Fusarium Wilt", "فیوزیریم سے مرجھاؤ"),
-    "healthy_root": ("Healthy Root", "صحت مند جڑ"),
-    "phytophthora_rot": ("Phytophthora Root Rot", "فائٹوفتھورا سے جڑوں کا سڑاؤ"),
-    "pythium_root_rot": ("Pythium Root Rot", "پائتھیم سے جڑوں کا سڑاؤ"),
-    "rhizoctonia_rot": ("Rhizoctonia Rot", "رائزوکٹونیا سے جڑوں کا سڑاؤ"),
-    "root_knot_nematode": ("Root-knot Nematode", "جڑوں میں گانٹھ پیدا کرنے والا نیماٹوڈ"),
-    "verticillium_wilt": ("Verticillium Wilt", "ورٹیسیلیم سے مرجھاؤ"),
-    "Tomato Yellow Leaf Curl Virus": ("Tomato Yellow Leaf Curl Virus", "ٹماٹر کے پتوں کے مڑنے کا وائرس"),
-    "Tomato Mosaic Virus": ("Tomato Mosaic Virus", "ٹماٹر موزیک وائرس"),
-    "Septoria Leaf Spot": ("Septoria Leaf Spot", "سیپٹوریا پتوں کے دھبے"),
-    "Leaf Miner Damage": ("Leaf Miner Damage", "پتوں میں سرنگ بنانے والے کیڑے کا نقصان"),
-    "Whitefly Damage": ("Whitefly Damage", "سفید مکھی کا نقصان"),
-    "Spider Mites": ("Spider Mite Damage", "مائٹس کا نقصان")
+    "Bacterial Spot": "Bacterial Spot",
+    "Early Blight": "Early Blight",
+    "Healthy": "Healthy",
+    "Late Blight": "Late Blight",
+    "Leaf Miner Damage": "Leaf Miner Damage",
+    "Leaf Mold": "Leaf Mold",
+    "Powdery Mildew": "Powdery Mildew",
+    "Septoria Leaf Spot": "Septoria Leaf Spot",
+    "Spider Mites": "Spider Mites",
+    "Target Spot": "Target Spot",
+    "Tomato Mosaic Virus": "Tomato Mosaic Virus",
+    "Tomato Yellow Leaf Curl Virus": "Tomato Yellow Leaf Curl Virus",
+    "Whitefly Damage": "Whitefly Damage",
+
+    "Anthracnose": "Anthracnose",
+    "Blossom_end_rot": "Blossom End Rot",
+    "Cracking": "Fruit Cracking",
+    "Early_Blight": "Early Blight",
+    "Fruitworm": "Fruitworm Damage",
+    "Late_Blight": "Late Blight",
+    "Mold": "Fruit Mold",
+
+    "fusarium_crown_rot": "Fusarium Crown Rot",
+    "fusarium_wilt": "Fusarium Wilt",
+    "healthy_root": "Healthy Root",
+    "phytophthora_rot": "Phytophthora Root Rot",
+    "pythium_root_rot": "Pythium Root Rot",
+    "rhizoctonia_rot": "Rhizoctonia Root Rot",
+    "root_knot_nematode": "Root-Knot Nematode",
+    "unknown": "Unknown Root Condition",
+    "verticillium_wilt": "Verticillium Wilt"
 }
 
 
@@ -164,122 +190,124 @@ DISPLAY_NAMES = {
 # =========================================================
 
 REASONS = {
-    "Bacterial Spot": (
-        "Bacterial infection causes dark spots on leaves.",
-        "بیکٹیریا کا انفیکشن پتوں پر سیاہ دھبے پیدا کرتا ہے۔"
-    ),
-    "Early Blight": (
-        "Fungal infection favoured by warm and humid conditions.",
-        "گرم اور مرطوب موسم میں فنگس کا انفیکشن اس بیماری کا سبب بنتا ہے۔"
-    ),
-    "Healthy": (
-        "The model did not identify symptoms of the trained diseases.",
-        "ماڈل نے تربیت یافتہ بیماریوں کی علامات شناخت نہیں کیں۔"
-    ),
-    "Late Blight": (
-        "A pathogen infection favoured by cool and wet conditions.",
-        "ٹھنڈا اور نم موسم اس بیماری کے پھیلاؤ میں مدد دیتا ہے۔"
-    ),
-    "Leaf Miner Damage": (
-        "Insect larvae create tunnels inside leaf tissue.",
-        "کیڑے کی سنڈیاں پتوں کے اندر سرنگیں بناتی ہیں۔"
-    ),
-    "Leaf Mold": (
-        "High humidity and poor air circulation encourage fungal growth.",
-        "زیادہ نمی اور ہوا کی کم آمدورفت فنگس کو بڑھاتی ہے۔"
-    ),
-    "Powdery Mildew": (
-        "Fungal infection favoured by suitable humidity and crop conditions.",
-        "موزوں نمی اور فصل کے حالات میں فنگس کا انفیکشن ہوتا ہے۔"
-    ),
-    "Septoria Leaf Spot": (
-        "Fungal spores spread through splashing water and infected debris.",
-        "فنگس کے ذرات پانی کے چھینٹوں اور متاثرہ باقیات سے پھیلتے ہیں۔"
-    ),
-    "Spider Mites": (
-        "Hot and dry conditions can favour mite outbreaks.",
-        "گرم اور خشک موسم میں مائٹس کی تعداد بڑھ سکتی ہے۔"
-    ),
-    "Target Spot": (
-        "Fungal infection and favourable moisture conditions.",
-        "فنگس کا انفیکشن اور نمی والے حالات اس بیماری کا سبب بنتے ہیں۔"
-    ),
-    "Tomato Mosaic Virus": (
-        "The virus spreads through infected plant material and contaminated tools.",
-        "یہ وائرس متاثرہ پودوں اور آلودہ اوزاروں کے ذریعے پھیل سکتا ہے۔"
-    ),
-    "Tomato Yellow Leaf Curl Virus": (
-        "The virus is mainly transmitted by whiteflies.",
-        "یہ وائرس زیادہ تر سفید مکھی کے ذریعے منتقل ہوتا ہے۔"
-    ),
-    "Whitefly Damage": (
-        "Whiteflies feed on plant sap and may transmit viruses.",
-        "سفید مکھی پودے کا رس چوستی ہے اور وائرس بھی منتقل کر سکتی ہے۔"
-    ),
-    "Anthracnose": (
-        "Fungal infection affecting tomato fruit.",
-        "فنگس کا انفیکشن ٹماٹر کے پھل کو متاثر کرتا ہے۔"
-    ),
-    "Blossom_end_rot": (
-        "Irregular water supply and calcium transport problems.",
-        "پانی کی کمی بیشی اور کیلشیم کی ترسیل میں مسئلہ اس کا سبب بن سکتا ہے۔"
-    ),
-    "Cracking": (
-        "Rapid fruit growth and sudden changes in water availability.",
-        "پھل کی تیز بڑھوتری اور پانی کی مقدار میں اچانک تبدیلی سے دراڑیں پڑ سکتی ہیں۔"
-    ),
-    "Early_Blight": (
-        "Fungal infection causing dark lesions and fruit damage.",
-        "فنگس کا انفیکشن پھل پر گہرے دھبے اور نقصان پیدا کرتا ہے۔"
-    ),
-    "Fruitworm": (
-        "Fruit-feeding insect larvae damage tomato tissue.",
-        "کیڑے کی سنڈیاں ٹماٹر کے پھل کو نقصان پہنچاتی ہیں۔"
-    ),
-    "Late_Blight": (
-        "Pathogen infection favoured by wet conditions.",
-        "نم حالات میں بیماری پیدا کرنے والے جرثومے کا پھیلاؤ ہوتا ہے۔"
-    ),
-    "Mold": (
-        "Possible fungal or storage-related decay.",
-        "فنگس یا ذخیرہ کرنے سے متعلق خرابی پھل کو خراب کر سکتی ہے۔"
-    ),
-    "fusarium_crown_rot": (
-        "Soil-borne Fusarium fungus.",
-        "مٹی میں موجود فیوزیریم فنگس اس بیماری کا سبب بنتی ہے۔"
-    ),
-    "fusarium_wilt": (
-        "Soil-borne Fusarium infection.",
-        "مٹی میں موجود فیوزیریم فنگس پودے کو مرجھا سکتی ہے۔"
-    ),
-    "healthy_root": (
-        "The model detected the healthy-root category.",
-        "ماڈل نے جڑ کو صحت مند قرار دیا ہے۔"
-    ),
-    "phytophthora_rot": (
-        "Wet soil and Phytophthora infection.",
-        "گیلی مٹی اور فائٹوفتھورا کا انفیکشن جڑوں کو متاثر کرتا ہے۔"
-    ),
-    "pythium_root_rot": (
-        "Pythium infection and excessive moisture.",
-        "پائتھیم کا انفیکشن اور ضرورت سے زیادہ نمی جڑوں کو متاثر کرتی ہے۔"
-    ),
-    "rhizoctonia_rot": (
-        "Rhizoctonia fungus in soil.",
-        "مٹی میں موجود رائزوکٹونیا فنگس جڑوں کو نقصان پہنچاتی ہے۔"
-    ),
-    "root_knot_nematode": (
-        "Root-knot nematode infestation.",
-        "روٹ ناٹ نیماٹوڈ کا حملہ جڑوں پر گانٹھیں بناتا ہے۔"
-    ),
-    "unknown": (
-        "The root model could not identify a specific disease.",
-        "جڑ کا ماڈل کسی مخصوص بیماری کی شناخت نہیں کر سکا۔"
-    ),
-    "verticillium_wilt": (
-        "Verticillium fungus in soil.",
-        "مٹی میں موجود ورٹیسیلیم فنگس پودے کو مرجھا سکتی ہے۔"
-    )
+    "Bacterial Spot": {
+        "English": "Caused by bacterial pathogens. It spreads through infected seeds, splashing water, contaminated tools and humid conditions.",
+        "Urdu": "یہ بیماری بیکٹیریا کی وجہ سے ہوتی ہے۔ متاثرہ بیج، پانی کے چھینٹے، آلودہ اوزار اور زیادہ نمی اس کے پھیلاؤ کا سبب بن سکتے ہیں۔"
+    },
+    "Early Blight": {
+        "English": "Caused by the fungus Alternaria solani. Warm weather, leaf wetness and infected plant debris encourage its development.",
+        "Urdu": "یہ بیماری Alternaria solani فنگس کی وجہ سے ہوتی ہے۔ گرم موسم، پتوں پر نمی اور متاثرہ پودوں کی باقیات اس کے پھیلاؤ میں مدد دیتی ہیں۔"
+    },
+    "Healthy": {
+        "English": "No disease symptoms were identified by the model in this image.",
+        "Urdu": "ماڈل نے اس تصویر میں بیماری کی واضح علامات شناخت نہیں کیں۔"
+    },
+    "Late Blight": {
+        "English": "Caused by Phytophthora infestans. Cool, wet weather and prolonged moisture favor the disease.",
+        "Urdu": "یہ بیماری Phytophthora infestans کی وجہ سے ہوتی ہے۔ ٹھنڈا اور نم موسم اس بیماری کے پھیلاؤ میں مدد دیتا ہے۔"
+    },
+    "Leaf Miner Damage": {
+        "English": "Caused by leaf-mining insect larvae that feed inside leaves and create tunnels.",
+        "Urdu": "یہ نقصان پتوں کے اندر سرنگیں بنانے والے کیڑوں کے لاروا کی وجہ سے ہوتا ہے۔"
+    },
+    "Leaf Mold": {
+        "English": "Caused by Passalora fulva. High humidity and poor air circulation encourage infection.",
+        "Urdu": "یہ بیماری Passalora fulva فنگس کی وجہ سے ہوتی ہے۔ زیادہ نمی اور ہوا کی کم آمدورفت اس کے پھیلاؤ کا سبب بنتی ہے۔"
+    },
+    "Powdery Mildew": {
+        "English": "Caused by powdery mildew fungi. Humidity, poor air circulation and favorable temperatures encourage its development.",
+        "Urdu": "یہ بیماری پاؤڈری میلڈیو فنگس کی وجہ سے ہوتی ہے۔ نمی، ہوا کی کم آمدورفت اور موزوں درجہ حرارت اس کے پھیلاؤ میں مدد دیتے ہیں۔"
+    },
+    "Septoria Leaf Spot": {
+        "English": "Caused by Septoria lycopersici. Infected plant debris, splashing water and wet leaves help spread the disease.",
+        "Urdu": "یہ بیماری Septoria lycopersici فنگس کی وجہ سے ہوتی ہے۔ متاثرہ پودوں کی باقیات اور پانی کے چھینٹے اسے پھیلا سکتے ہیں۔"
+    },
+    "Spider Mites": {
+        "English": "Caused by spider mites feeding on plant cells. Hot and dry conditions often favor their population growth.",
+        "Urdu": "یہ نقصان اسپائیڈر مائٹس کے پتوں کے خلیات سے خوراک حاصل کرنے کی وجہ سے ہوتا ہے۔ گرم اور خشک موسم میں ان کی تعداد بڑھ سکتی ہے۔"
+    },
+    "Target Spot": {
+        "English": "Caused by Corynespora cassiicola. Warm, humid conditions and wet foliage favor infection.",
+        "Urdu": "یہ بیماری Corynespora cassiicola فنگس کی وجہ سے ہوتی ہے۔ گرم اور مرطوب موسم اس کے پھیلاؤ میں مدد دیتا ہے۔"
+    },
+    "Tomato Mosaic Virus": {
+        "English": "Caused by Tomato mosaic virus. It can spread through contaminated tools, hands, seeds and infected plant material.",
+        "Urdu": "یہ بیماری ٹماٹو موزیک وائرس کی وجہ سے ہوتی ہے۔ آلودہ اوزار، ہاتھ، بیج اور متاثرہ پودے اس کے پھیلاؤ کا سبب بن سکتے ہیں۔"
+    },
+    "Tomato Yellow Leaf Curl Virus": {
+        "English": "Caused by Tomato yellow leaf curl virus, commonly transmitted by whiteflies.",
+        "Urdu": "یہ بیماری ٹماٹو یلو لیف کرل وائرس کی وجہ سے ہوتی ہے جو عموماً سفید مکھی کے ذریعے پھیلتا ہے۔"
+    },
+    "Whitefly Damage": {
+        "English": "Caused by whiteflies feeding on plant sap. Their feeding weakens plants and they can also transmit viruses.",
+        "Urdu": "یہ نقصان سفید مکھی کے پودے کا رس چوسنے کی وجہ سے ہوتا ہے۔ سفید مکھی بعض وائرس بھی پھیلا سکتی ہے۔"
+    },
+
+    "Anthracnose": {
+        "English": "Caused by Colletotrichum fungi. Warm, wet conditions and infected plant material encourage fruit infection.",
+        "Urdu": "یہ بیماری Colletotrichum فنگس کی وجہ سے ہوتی ہے۔ گرم اور نم موسم اور متاثرہ پودوں کی باقیات پھل کو متاثر کر سکتی ہیں۔"
+    },
+    "Blossom_end_rot": {
+        "English": "Usually associated with insufficient calcium reaching developing fruit, often due to irregular watering and water stress.",
+        "Urdu": "یہ مسئلہ عموماً پھل تک کیلشیم کی مناسب مقدار نہ پہنچنے سے ہوتا ہے۔ بے قاعدہ آبپاشی اور پانی کی کمی اس کا سبب بن سکتی ہے۔"
+    },
+    "Cracking": {
+        "English": "Often caused by sudden changes in water uptake, irregular irrigation and rapid fruit growth.",
+        "Urdu": "یہ مسئلہ عموماً پانی کے اچانک زیادہ جذب ہونے، بے قاعدہ آبپاشی اور پھل کی تیز نشوونما کی وجہ سے ہوتا ہے۔"
+    },
+    "Early_Blight": {
+        "English": "Caused by Alternaria solani. Warm weather and prolonged moisture encourage infection.",
+        "Urdu": "یہ بیماری Alternaria solani فنگس کی وجہ سے ہوتی ہے۔ گرم موسم اور زیادہ نمی اس کے پھیلاؤ میں مدد دیتے ہیں۔"
+    },
+    "Fruitworm": {
+        "English": "Caused by insect larvae feeding on tomato fruit and creating holes and internal damage.",
+        "Urdu": "یہ نقصان کیڑوں کے لاروا کے پھل میں سوراخ کرنے اور اندرونی حصے کو کھانے کی وجہ سے ہوتا ہے۔"
+    },
+    "Late_Blight": {
+        "English": "Caused by Phytophthora infestans. Cool and wet conditions favor infection.",
+        "Urdu": "یہ بیماری Phytophthora infestans کی وجہ سے ہوتی ہے۔ ٹھنڈا اور نم موسم اس کے پھیلاؤ میں مدد دیتا ہے۔"
+    },
+    "Mold": {
+        "English": "Usually associated with fungal growth encouraged by high humidity, damaged fruit and poor storage conditions.",
+        "Urdu": "یہ مسئلہ عموماً فنگس کی نشوونما سے ہوتا ہے۔ زیادہ نمی، خراب پھل اور غیر مناسب ذخیرہ کرنے کے حالات اس کا سبب بن سکتے ہیں۔"
+    },
+
+    "fusarium_crown_rot": {
+        "English": "Caused by Fusarium fungi infecting the crown and lower stem tissues, often favored by contaminated soil.",
+        "Urdu": "یہ بیماری Fusarium فنگس کی وجہ سے ہوتی ہے جو پودے کے نچلے حصے اور کراؤن کو متاثر کرتی ہے۔"
+    },
+    "fusarium_wilt": {
+        "English": "Caused by Fusarium oxysporum f. sp. lycopersici, a soil-borne fungus that affects water transport in the plant.",
+        "Urdu": "یہ بیماری مٹی میں موجود Fusarium فنگس کی وجہ سے ہوتی ہے جو پودے میں پانی کی ترسیل کو متاثر کرتی ہے۔"
+    },
+    "healthy_root": {
+        "English": "No clear root disease symptoms were identified by the model.",
+        "Urdu": "ماڈل نے جڑوں میں بیماری کی واضح علامات شناخت نہیں کیں۔"
+    },
+    "phytophthora_rot": {
+        "English": "Caused by Phytophthora pathogens. Waterlogged soil and excessive moisture favor root infection.",
+        "Urdu": "یہ بیماری Phytophthora جراثیم کی وجہ سے ہوتی ہے۔ پانی کھڑا رہنے والی مٹی اور زیادہ نمی اس کے پھیلاؤ میں مدد دیتی ہے۔"
+    },
+    "pythium_root_rot": {
+        "English": "Caused by Pythium pathogens, commonly associated with wet soil and poor drainage.",
+        "Urdu": "یہ بیماری Pythium جراثیم کی وجہ سے ہوتی ہے اور عموماً زیادہ گیلی مٹی اور ناقص نکاسی سے منسلک ہوتی ہے۔"
+    },
+    "rhizoctonia_rot": {
+        "English": "Caused by Rhizoctonia solani, a soil-borne fungus that can damage roots and the plant crown.",
+        "Urdu": "یہ بیماری Rhizoctonia solani فنگس کی وجہ سے ہوتی ہے جو جڑوں اور پودے کے نچلے حصے کو نقصان پہنچا سکتی ہے۔"
+    },
+    "root_knot_nematode": {
+        "English": "Caused by root-knot nematodes that enter roots and produce characteristic swellings or knots.",
+        "Urdu": "یہ مسئلہ روٹ ناٹ نیماٹوڈز کی وجہ سے ہوتا ہے جو جڑوں میں داخل ہو کر گانٹھیں بناتے ہیں۔"
+    },
+    "unknown": {
+        "English": "The model identified an unknown root condition that does not match its defined disease classes.",
+        "Urdu": "ماڈل نے جڑوں کی ایسی کیفیت شناخت کی ہے جو اس کی موجودہ بیماریوں کی کلاسز سے واضح طور پر مطابقت نہیں رکھتی۔"
+    },
+    "verticillium_wilt": {
+        "English": "Caused by Verticillium fungi in soil, which interfere with water movement through the plant.",
+        "Urdu": "یہ بیماری مٹی میں موجود Verticillium فنگس کی وجہ سے ہوتی ہے جو پودے میں پانی کی ترسیل کو متاثر کرتی ہے۔"
+    }
 }
 
 
@@ -287,84 +315,121 @@ REASONS = {
 # HELPER FUNCTIONS
 # =========================================================
 
-def display_name(name, language):
-    english, urdu = DISPLAY_NAMES.get(
-        name,
-        (name.replace("_", " "), name.replace("_", " "))
+def display_name(class_name):
+    return DISPLAY_NAMES.get(class_name, class_name.replace("_", " "))
+
+
+def get_reason(class_name, language):
+    disease_info = REASONS.get(class_name, {})
+    return disease_info.get(
+        language,
+        disease_info.get("English", "Disease information is unavailable.")
     )
-    return english if language == "English" else urdu
 
 
-def get_reason(name, language):
-    if name not in REASONS:
-        return TEXT[language]["not_available"]
-
-    reason = REASONS[name]
-    return reason[0] if language == "English" else reason[1]
-
-
-def get_image():
-    return Image.open(
-        io.BytesIO(st.session_state["image_bytes"])
-    ).convert("RGB")
+def get_image(image_bytes):
+    return Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
 
 def reset_application():
-    st.session_state["stage"] = "upload"
-    st.session_state["input_mode"] = None
-
-    for key in [
+    keys_to_clear = [
+        "stage",
+        "input_mode",
         "image_bytes",
         "image_hash",
-        "validation_done",
         "validation_score",
+        "validation_done",
+        "validation_accepted",
         "selected_part",
-        "prediction",
+        "disease_name",
         "confidence",
-        "prediction_part",
-        "root_image"
-    ]:
+        "prediction_reason"
+    ]
+
+    for key in keys_to_clear:
         st.session_state.pop(key, None)
 
-    st.session_state["upload_version"] += 1
-    st.session_state["camera_version"] += 1
+    st.session_state["stage"] = "upload"
+
+
+def save_uploaded_image(uploaded_file):
+    image_bytes = uploaded_file.getvalue()
+
+    if not image_bytes:
+        return False
+
+    try:
+        Image.open(io.BytesIO(image_bytes)).verify()
+    except Exception:
+        return False
+
+    image_hash = hashlib.sha256(image_bytes).hexdigest()
+
+    st.session_state["image_bytes"] = image_bytes
+    st.session_state["image_hash"] = image_hash
+    st.session_state["validation_done"] = False
+    st.session_state["validation_accepted"] = False
+    st.session_state["validation_score"] = 0.0
+    st.session_state["selected_part"] = None
+    st.session_state["stage"] = "preview"
+
+    return True
 
 
 # =========================================================
-# LOAD MODELS
+# MODEL LOADING
 # =========================================================
 
 @st.cache_resource
 def load_models():
 
+    validator_path = os.path.join(
+        MODEL_DIR, "binary_validator_best.keras"
+    )
+
+    leaf_path = os.path.join(
+        MODEL_DIR, "tomato_mobilenetv2_phase1_final.keras"
+    )
+
+    fruit_path = os.path.join(
+        MODEL_DIR, "fruit_best_model.keras"
+    )
+
+    root_path = os.path.join(
+        MODEL_DIR, "root_best.pt"
+    )
+
     validator = tf.keras.models.load_model(
-        os.path.join(MODEL_DIR, "binary_validator_best.keras")
+        validator_path,
+        compile=False
     )
 
-    leaf = tf.keras.models.load_model(
-        os.path.join(MODEL_DIR, "tomato_mobilenetv2_phase1_final.keras")
+    leaf_model = tf.keras.models.load_model(
+        leaf_path,
+        compile=False
     )
 
-    fruit = tf.keras.models.load_model(
-        os.path.join(MODEL_DIR, "fruit_best_model.keras")
+    fruit_model = tf.keras.models.load_model(
+        fruit_path,
+        compile=False
     )
 
-    root = YOLO(
-        os.path.join(MODEL_DIR, "root_best.pt")
-    )
+    root_model = YOLO(root_path)
 
-    return validator, leaf, fruit, root
+    return validator, leaf_model, fruit_model, root_model
 
 
 # =========================================================
-# IMAGE PREPROCESSING
+# IMAGE PREPARATION
 # =========================================================
 
 def prepare_image(image):
-    return np.asarray(
-        image.convert("RGB").resize((224, 224)),
-        dtype=np.float32
-    )
+
+    image = image.resize((224, 224))
+
+    arr = np.asarray(image, dtype=np.float32)
+
+    return arr
 
 
 # =========================================================
@@ -374,7 +439,9 @@ def prepare_image(image):
 def validate_tomato(image, validator):
 
     arr = prepare_image(image)
+
     arr = preprocess_input(arr.copy())
+
     arr = np.expand_dims(arr, axis=0)
 
     prediction = validator.predict(arr, verbose=0)
@@ -384,38 +451,92 @@ def validate_tomato(image, validator):
     if not np.isfinite(score) or score < 0 or score > 1:
         raise ValueError("Invalid validator prediction score.")
 
-    # Positive class is VALID TOMATO.
-    # Reject every image below the configured threshold.
-
     valid = score >= VALIDATION_THRESHOLD
 
     return score, valid
 
 
 # =========================================================
-# LEAF AND FRUIT CLASSIFICATION
+# LEAF / FRUIT CLASSIFICATION
 # =========================================================
 
-def classify_image(image, model, classes, use_preprocessing):
+def classify_image(image, model, classes, use_preprocess=False):
 
     arr = prepare_image(image)
 
-    if use_preprocessing:
+    if use_preprocess:
         arr = preprocess_input(arr.copy())
+    else:
+        arr = arr / 255.0
 
     arr = np.expand_dims(arr, axis=0)
 
-    prediction = model.predict(arr, verbose=0)[0]
+    prediction = model.predict(arr, verbose=0)
+
+    prediction = np.asarray(prediction).reshape(-1)
 
     if len(prediction) != len(classes):
-        raise ValueError("Model output does not match disease classes.")
+        raise ValueError(
+            "Model output does not match the number of classes."
+        )
 
     if not np.all(np.isfinite(prediction)):
         raise ValueError("Invalid classification prediction.")
 
     index = int(np.argmax(prediction))
 
-    return classes[index], float(prediction[index])
+    confidence = float(prediction[index]) * 100
+
+    return classes[index], confidence
+
+
+# =========================================================
+# ROOT CLASSIFICATION
+# =========================================================
+
+def classify_root(image, root_model):
+
+    results = root_model.predict(
+        source=image,
+        imgsz=640,
+        conf=ROOT_CONFIDENCE_THRESHOLD,
+        verbose=False
+    )
+
+    if not results:
+        return "unknown", 0.0
+
+    result = results[0]
+
+    if result.probs is not None:
+
+        index = int(result.probs.top1)
+
+        confidence = float(result.probs.top1conf) * 100
+
+        class_name = ROOT_CLASSES.get(index, "unknown")
+
+        return class_name, confidence
+
+    if result.boxes is not None and len(result.boxes) > 0:
+
+        best_index = int(
+            result.boxes.conf.argmax().item()
+        )
+
+        class_id = int(
+            result.boxes.cls[best_index].item()
+        )
+
+        confidence = float(
+            result.boxes.conf[best_index].item()
+        ) * 100
+
+        class_name = ROOT_CLASSES.get(class_id, "unknown")
+
+        return class_name, confidence
+
+    return "unknown", 0.0
 
 
 # =========================================================
@@ -425,132 +546,154 @@ def classify_image(image, model, classes, use_preprocessing):
 if "stage" not in st.session_state:
     st.session_state["stage"] = "upload"
 
+if "language" not in st.session_state:
+    st.session_state["language"] = "English"
+
 if "input_mode" not in st.session_state:
     st.session_state["input_mode"] = None
 
-if "upload_version" not in st.session_state:
-    st.session_state["upload_version"] = 0
-
-if "camera_version" not in st.session_state:
-    st.session_state["camera_version"] = 0
-
 
 # =========================================================
-# HEADER
+# LANGUAGE SELECTOR - TOP
 # =========================================================
-
-st.title("🍅 Tomato Disease Detection System")
 
 language = st.selectbox(
     "Language / زبان",
-    ["English", "اردو"]
+    ["English", "Urdu"],
+    index=0 if st.session_state["language"] == "English" else 1
 )
 
-t = TEXT[language]
+st.session_state["language"] = language
 
-st.write(t["subtitle"])
-
-st.divider()
+T = TEXT[language]
 
 
 # =========================================================
-# PAGE 1: UPLOAD OR CAMERA
+# CUSTOM UI STYLING
+# =========================================================
+
+st.markdown(
+    """
+    <style>
+    .main-title {
+        text-align: center;
+        font-size: 34px;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .sub-title {
+        text-align: center;
+        font-size: 16px;
+        margin-bottom: 25px;
+        color: gray;
+    }
+
+    .stButton > button {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    .result-heading {
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# =========================================================
+# UPLOAD PAGE
 # =========================================================
 
 if st.session_state["stage"] == "upload":
 
+    st.markdown(
+        f'<div class="main-title">{T["title"]}</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        f'<div class="sub-title">{T["subtitle"]}</div>',
+        unsafe_allow_html=True
+    )
+
     col1, col2 = st.columns(2)
 
     with col1:
-        if st.button(t["upload"], use_container_width=True):
+
+        if st.button(T["upload"], key="upload_button"):
             st.session_state["input_mode"] = "upload"
-            st.rerun()
 
     with col2:
-        if st.button(t["camera"], use_container_width=True):
-            st.session_state["input_mode"] = "camera"
-            st.rerun()
 
-    # Only the selected input widget is displayed.
+        if st.button(T["camera"], key="camera_button"):
+            st.session_state["input_mode"] = "camera"
 
     if st.session_state["input_mode"] == "upload":
 
-        uploaded = st.file_uploader(
-            t["select_image"],
-            type=["jpg", "jpeg", "png"],
-            key=f"upload_{st.session_state['upload_version']}"
+        uploaded_file = st.file_uploader(
+            T["upload"],
+            type=["jpg", "jpeg", "png", "webp"],
+            key="image_uploader"
         )
 
-        if uploaded is not None:
-            try:
-                image_bytes = uploaded.getvalue()
+        if uploaded_file is not None:
 
-                image = Image.open(
-                    io.BytesIO(image_bytes)
-                ).convert("RGB")
-
-                st.session_state["image_bytes"] = image_bytes
-
-                st.session_state["image_hash"] = hashlib.sha256(
-                    image_bytes
-                ).hexdigest()
-
-                st.session_state["stage"] = "validation"
+            if save_uploaded_image(uploaded_file):
                 st.rerun()
-
-            except Exception as e:
-                st.error(f"{t['error']}: {e}")
+            else:
+                st.error("Invalid image file. Please upload a valid image.")
 
     elif st.session_state["input_mode"] == "camera":
 
         camera_image = st.camera_input(
-            t["camera"],
-            key=f"camera_{st.session_state['camera_version']}"
+            T["camera"],
+            key="camera_capture"
         )
 
         if camera_image is not None:
-            try:
-                image_bytes = camera_image.getvalue()
 
-                image = Image.open(
-                    io.BytesIO(image_bytes)
-                ).convert("RGB")
-
-                st.session_state["image_bytes"] = image_bytes
-
-                st.session_state["image_hash"] = hashlib.sha256(
-                    image_bytes
-                ).hexdigest()
-
-                st.session_state["stage"] = "validation"
+            if save_uploaded_image(camera_image):
                 st.rerun()
-
-            except Exception as e:
-                st.error(f"{t['error']}: {e}")
+            else:
+                st.error("Invalid camera image. Please capture again.")
 
 
 # =========================================================
-# PAGE 2: VALIDATE IMAGE
+# IMAGE PREVIEW PAGE
 # =========================================================
 
-elif st.session_state["stage"] == "validation":
+elif st.session_state["stage"] == "preview":
 
-    if "image_bytes" not in st.session_state:
+    st.title(T["title"])
+
+    image_bytes = st.session_state.get("image_bytes")
+
+    if not image_bytes:
         reset_application()
         st.rerun()
 
-    image = get_image()
+    image = get_image(image_bytes)
 
-    st.image(image, use_container_width=True)
+    st.subheader(T["preview"])
 
-    if st.button(
-        t["validate"],
-        type="primary",
+    st.image(
+        image,
         use_container_width=True
-    ):
+    )
 
-        with st.spinner(t["validating"]):
+    if st.button(T["validate"], type="primary"):
+
+        with st.spinner(T["validating"]):
+
             try:
+
                 validator, _, _, _ = load_models()
 
                 score, valid = validate_tomato(
@@ -558,11 +701,18 @@ elif st.session_state["stage"] == "validation":
                     validator
                 )
 
-                st.session_state["validation_score"] = score
-                st.session_state["validation_done"] = bool(valid)
+                st.session_state["validation_score"] = float(score)
+                st.session_state["validation_done"] = True
+                st.session_state["validation_accepted"] = bool(valid)
+                st.session_state["validated_image_hash"] = (
+                    st.session_state.get("image_hash")
+                )
 
-                # Extra protection: do not trust only the boolean.
-                if score >= VALIDATION_THRESHOLD and valid:
+                if (
+                    np.isfinite(score)
+                    and score >= VALIDATION_THRESHOLD
+                    and valid
+                ):
                     st.session_state["stage"] = "part"
                 else:
                     st.session_state["stage"] = "rejected"
@@ -570,198 +720,251 @@ elif st.session_state["stage"] == "validation":
                 st.rerun()
 
             except Exception as e:
-                st.error(f"{t['error']}: {e}")
+
+                st.error(f'{T["error"]} {str(e)}')
 
 
 # =========================================================
-# PAGE 2B: REJECTED IMAGE
+# REJECTED IMAGE PAGE
 # =========================================================
 
 elif st.session_state["stage"] == "rejected":
 
-    st.error(t["invalid"])
+    st.title(T["title"])
 
-    if "validation_score" in st.session_state:
-        st.metric(
-            "Tomato Validation Score",
-            f"{st.session_state['validation_score']:.2%}"
+    image_bytes = st.session_state.get("image_bytes")
+
+    if image_bytes:
+        st.image(
+            get_image(image_bytes),
+            use_container_width=True
         )
 
-    if st.button(
-        t["new_image"],
-        type="primary",
-        use_container_width=True
-    ):
+    score = st.session_state.get("validation_score", 0.0)
+
+    st.metric(
+        T["score"],
+        f"{score * 100:.2f}%"
+    )
+
+    st.error(T["invalid"])
+
+    if st.button(T["new_image"], type="primary"):
         reset_application()
         st.rerun()
 
 
 # =========================================================
-# PAGE 3: SELECT PLANT PART
+# PLANT PART SELECTION PAGE
 # =========================================================
 
 elif st.session_state["stage"] == "part":
 
-    # SECURITY GATE:
-    # Even if an old session tries to open this page,
-    # an unvalidated or low-score image is rejected.
+    image_bytes = st.session_state.get("image_bytes")
 
-    score = st.session_state.get("validation_score", 0)
-    validation_done = st.session_state.get("validation_done", False)
+    score = st.session_state.get("validation_score", 0.0)
 
-    if not validation_done or score < VALIDATION_THRESHOLD:
+    validation_done = st.session_state.get(
+        "validation_done", False
+    )
+
+    validation_accepted = st.session_state.get(
+        "validation_accepted", False
+    )
+
+    current_hash = st.session_state.get("image_hash")
+
+    validated_hash = st.session_state.get(
+        "validated_image_hash"
+    )
+
+    if (
+        not image_bytes
+        or not validation_done
+        or not validation_accepted
+        or validated_hash != current_hash
+        or score < VALIDATION_THRESHOLD
+    ):
+
         st.session_state["stage"] = "rejected"
         st.rerun()
 
-    image = get_image()
+    st.title(T["title"])
 
-    st.image(image, use_container_width=True)
-
-    st.success(t["valid"])
-
-    st.markdown(f"**{t['part']}**")
-
-    part_labels = {
-        "Leaf": t["leaf"],
-        "Fruit": t["fruit"],
-        "Stem": t["stem"],
-        "Root": t["root"]
-    }
-
-    selected_part = st.radio(
-        "Plant Part",
-        list(part_labels.keys()),
-        horizontal=True,
-        format_func=lambda x: part_labels[x],
-        label_visibility="collapsed"
+    st.image(
+        get_image(image_bytes),
+        use_container_width=True
     )
 
-    st.session_state["selected_part"] = selected_part
+    st.success(T["valid"])
 
-    if selected_part == "Stem":
+    st.metric(
+        T["score"],
+        f"{score * 100:.2f}%"
+    )
 
-        st.warning(t["unavailable"])
+    st.subheader(T["part_question"])
 
-    else:
+    col1, col2, col3, col4 = st.columns(4)
 
-        if st.button(
-            t["detect"],
-            type="primary",
-            use_container_width=True
-        ):
+    with col1:
 
-            with st.spinner(t["analysing"]):
-                try:
-                    _, leaf_model, fruit_model, root_model = load_models()
+        if st.button(T["leaf"]):
+            st.session_state["selected_part"] = "Leaf"
+            st.session_state["stage"] = "detect"
+            st.rerun()
 
-                    name = None
-                    confidence = None
-                    root_image = None
+    with col2:
 
-                    # LEAF
-                    if selected_part == "Leaf":
+        if st.button(T["fruit"]):
+            st.session_state["selected_part"] = "Fruit"
+            st.session_state["stage"] = "detect"
+            st.rerun()
 
-                        name, confidence = classify_image(
-                            image,
-                            leaf_model,
-                            LEAF_CLASSES,
-                            True
-                        )
+    with col3:
 
-                    # FRUIT
-                    elif selected_part == "Fruit":
+        if st.button(T["stem"], disabled=True):
+            pass
 
-                        name, confidence = classify_image(
-                            image,
-                            fruit_model,
-                            FRUIT_CLASSES,
-                            False
-                        )
+    with col4:
 
-                    # ROOT
-                    elif selected_part == "Root":
+        if st.button(T["root"]):
+            st.session_state["selected_part"] = "Root"
+            st.session_state["stage"] = "detect"
+            st.rerun()
 
-                        result = root_model.predict(
-                            source=image,
-                            imgsz=512,
-                            conf=ROOT_CONFIDENCE_THRESHOLD,
-                            verbose=False
-                        )[0]
-
-                        if (
-                            result.boxes is not None
-                            and len(result.boxes) > 0
-                        ):
-
-                            best_index = int(
-                                result.boxes.conf.cpu().numpy().argmax()
-                            )
-
-                            class_id = int(
-                                result.boxes.cls[best_index].item()
-                            )
-
-                            confidence = float(
-                                result.boxes.conf[best_index].item()
-                            )
-
-                            name = ROOT_CLASSES.get(
-                                class_id,
-                                "unknown"
-                            )
-
-                            root_image = result.plot()
-
-                    st.session_state["prediction"] = name
-                    st.session_state["confidence"] = confidence
-                    st.session_state["prediction_part"] = selected_part
-                    st.session_state["root_image"] = root_image
-
-                    st.session_state["stage"] = "result"
-                    st.rerun()
-
-                except Exception as e:
-                    st.error(f"{t['error']}: {e}")
+    st.info(T["stem_unavailable"])
 
 
 # =========================================================
-# PAGE 4: RESULT
+# DISEASE DETECTION PAGE
+# =========================================================
+
+elif st.session_state["stage"] == "detect":
+
+    image_bytes = st.session_state.get("image_bytes")
+
+    selected_part = st.session_state.get("selected_part")
+
+    if not image_bytes or selected_part not in ["Leaf", "Fruit", "Root"]:
+
+        st.session_state["stage"] = "part"
+        st.rerun()
+
+    st.title(T["title"])
+
+    st.image(
+        get_image(image_bytes),
+        use_container_width=True
+    )
+
+    st.subheader(
+        f'{T["part_question"]} {selected_part}'
+    )
+
+    if st.button(T["detect"], type="primary"):
+
+        with st.spinner(T["detecting"]):
+
+            try:
+
+                _, leaf_model, fruit_model, root_model = load_models()
+
+                image = get_image(image_bytes)
+
+                if selected_part == "Leaf":
+
+                    disease, confidence = classify_image(
+                        image,
+                        leaf_model,
+                        LEAF_CLASSES,
+                        use_preprocess=True
+                    )
+
+                elif selected_part == "Fruit":
+
+                    disease, confidence = classify_image(
+                        image,
+                        fruit_model,
+                        FRUIT_CLASSES,
+                        use_preprocess=False
+                    )
+
+                else:
+
+                    disease, confidence = classify_root(
+                        image,
+                        root_model
+                    )
+
+                st.session_state["disease_name"] = disease
+
+                st.session_state["confidence"] = float(
+                    confidence
+                )
+
+                st.session_state["prediction_reason"] = get_reason(
+                    disease,
+                    language
+                )
+
+                st.session_state["result_language"] = language
+
+                st.session_state["stage"] = "result"
+
+                st.rerun()
+
+            except Exception as e:
+
+                st.error(f'{T["error"]} {str(e)}')
+
+
+# =========================================================
+# FINAL RESULT PAGE
 # =========================================================
 
 elif st.session_state["stage"] == "result":
 
-    name = st.session_state.get("prediction")
-    confidence = st.session_state.get("confidence")
+    disease = st.session_state.get(
+        "disease_name",
+        "unknown"
+    )
 
-    if name is None:
+    confidence = st.session_state.get(
+        "confidence",
+        0.0
+    )
 
-        st.warning(t["no_root"])
+    result_language = st.session_state.get(
+        "result_language",
+        language
+    )
 
-    else:
+    result_text = TEXT[result_language]
 
-        st.markdown(f"**{t['disease']}**")
+    reason = get_reason(
+        disease,
+        result_language
+    )
 
-        st.subheader(
-            display_name(name, language)
-        )
+    st.title(result_text["title"])
 
-        if confidence is not None:
-            st.metric(
-                t["confidence"],
-                f"{confidence:.2%}"
-            )
+    st.markdown(
+        f'**{result_text["disease"]}:** {display_name(disease)}'
+    )
 
-        st.markdown(f"**{t['reason']}**")
+    st.markdown(
+        f'**{result_text["confidence"]}:** {confidence:.2f}%'
+    )
 
-        st.write(
-            get_reason(name, language)
-        )
+    st.markdown(
+        f'**{result_text["reason"]}**'
+    )
 
-    if st.button(
-        t["new_image"],
-        type="primary",
-        use_container_width=True
-    ):
+    st.write(reason)
+
+    if st.button(result_text["new_image"], type="primary"):
+
         reset_application()
         st.rerun()
 
@@ -772,5 +975,8 @@ elif st.session_state["stage"] == "result":
 
 st.divider()
 
-st.caption(t["footer"])
+st.caption(
+    "Tomato Disease Detection System | "
+    "AI-Based Plant Disease Classification"
+)
 ```
