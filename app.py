@@ -1,5 +1,6 @@
-```python
+
 import os
+import io
 import hashlib
 import streamlit as st
 import numpy as np
@@ -7,6 +8,7 @@ from PIL import Image
 import tensorflow as tf
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from ultralytics import YOLO
+
 
 # =========================================================
 # PAGE CONFIGURATION
@@ -21,10 +23,12 @@ st.set_page_config(
 BASE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE, "models")
 
-# Strict temporary validation threshold.
-# IMPORTANT: This threshold is not a replacement for retraining.
+# Strict temporary threshold.
+# A score of 53.1% will be rejected.
 VALIDATION_THRESHOLD = 0.90
+
 ROOT_CONFIDENCE_THRESHOLD = 0.25
+
 
 # =========================================================
 # MODEL CLASSES
@@ -69,6 +73,7 @@ ROOT_CLASSES = {
     8: "verticillium_wilt"
 }
 
+
 # =========================================================
 # LANGUAGE TEXT
 # =========================================================
@@ -78,70 +83,61 @@ TEXT = {
         "subtitle": "AI-powered tomato plant disease detection system",
         "upload": "Upload Image",
         "camera": "Camera",
-        "select_image": "Select or capture a tomato plant image.",
-        "next": "Detect Disease",
+        "select_image": "Select a tomato plant image",
         "validate": "Validate Image",
         "valid": "Tomato plant image accepted.",
-        "invalid": "Image rejected. Please upload a clear tomato plant image.",
-        "part": "Select the tomato plant part",
+        "invalid": "This is a non-tomato image, please upload correct image.",
+        "part": "Which part of the tomato plant is shown in this image?",
         "leaf": "Leaf",
         "fruit": "Fruit",
-        "root": "Root",
         "stem": "Stem",
+        "root": "Root",
+        "detect": "Detect Disease",
         "unavailable": "Stem detection is unavailable because no Stem model has been trained.",
         "result": "Detection Result",
         "disease": "Disease Name",
         "confidence": "Confidence Score",
-        "reason": "Reason",
+        "reason": "Why does this disease occur?",
         "validating": "Validating image...",
         "analysing": "Analysing image...",
-        "no_root": "No root disease was detected. Try a clearer image.",
-        "unknown": "The root model classified this result as unknown.",
-        "healthy": "The model predicts a healthy plant part.",
-        "validator_score": "Tomato validation score",
-        "footer": "Academic AI Project | Tomato Disease Detection",
-        "error": "An error occurred",
-        "back": "Back",
         "new_image": "Choose Another Image",
-        "validation_failed": "Disease detection is disabled because image validation failed.",
+        "back": "Back",
+        "error": "An error occurred",
+        "no_root": "No root disease was detected. Please try a clearer root image.",
         "not_available": "Disease information is not available.",
-        "strict_note": "Strict validation is enabled. Some genuine tomato images may also be rejected."
+        "footer": "Academic AI Project | Tomato Disease Detection System"
     },
 
     "اردو": {
         "subtitle": "مصنوعی ذہانت کے ذریعے ٹماٹر کی بیماریوں کی شناخت",
         "upload": "تصویر اپ لوڈ کریں",
         "camera": "کیمرہ",
-        "select_image": "ٹماٹر کے پودے کی تصویر منتخب کریں یا کیمرے سے لیں۔",
-        "next": "بیماری کی شناخت کریں",
+        "select_image": "ٹماٹر کے پودے کی تصویر منتخب کریں",
         "validate": "تصویر کی تصدیق کریں",
         "valid": "ٹماٹر کے پودے کی تصویر قبول ہوگئی۔",
-        "invalid": "تصویر مسترد ہوگئی۔ براہِ کرم ٹماٹر کے پودے کی واضح تصویر اپ لوڈ کریں۔",
-        "part": "ٹماٹر کے پودے کا حصہ منتخب کریں",
+        "invalid": "یہ ٹماٹر کے پودے کی تصویر نہیں ہے، براہِ کرم درست تصویر اپ لوڈ کریں۔",
+        "part": "تصویر میں ٹماٹر کے پودے کا کون سا حصہ ہے؟",
         "leaf": "پتا",
         "fruit": "پھل",
-        "root": "جڑ",
         "stem": "تنا",
+        "root": "جڑ",
+        "detect": "بیماری کی شناخت کریں",
         "unavailable": "تنے کی شناخت دستیاب نہیں کیونکہ اس کے لیے ماڈل تربیت یافتہ نہیں۔",
         "result": "شناخت کا نتیجہ",
         "disease": "بیماری کا نام",
         "confidence": "اعتماد کا اسکور",
-        "reason": "وجہ",
+        "reason": "یہ بیماری کیوں پیدا ہوتی ہے؟",
         "validating": "تصویر کی تصدیق کی جا رہی ہے...",
         "analysing": "تصویر کا تجزیہ کیا جا رہا ہے...",
-        "no_root": "جڑ کی کوئی بیماری شناخت نہیں ہوئی۔ زیادہ واضح تصویر آزمائیں۔",
-        "unknown": "جڑ کے ماڈل نے اس نتیجے کو نامعلوم قرار دیا ہے۔",
-        "healthy": "ماڈل کے مطابق پودے کا یہ حصہ صحت مند ہے۔",
-        "validator_score": "ٹماٹر کی تصدیق کا اسکور",
-        "footer": "تعلیمی مصنوعی ذہانت کا منصوبہ | ٹماٹر کی بیماریوں کی شناخت",
-        "error": "خرابی پیش آگئی",
-        "back": "واپس",
         "new_image": "نئی تصویر منتخب کریں",
-        "validation_failed": "تصویر کی تصدیق ناکام ہونے کی وجہ سے بیماری کی شناخت بند ہے۔",
+        "back": "واپس",
+        "error": "خرابی پیش آگئی",
+        "no_root": "جڑ کی کوئی بیماری شناخت نہیں ہوئی۔ براہِ کرم زیادہ واضح تصویر آزمائیں۔",
         "not_available": "اس بیماری کی وجہ سے متعلق معلومات دستیاب نہیں۔",
-        "strict_note": "سخت تصدیق فعال ہے۔ کچھ اصل ٹماٹر تصاویر بھی مسترد ہو سکتی ہیں۔"
+        "footer": "تعلیمی مصنوعی ذہانت کا منصوبہ | ٹماٹر کی بیماریوں کی شناخت"
     }
 }
+
 
 # =========================================================
 # DISEASE DISPLAY NAMES
@@ -149,57 +145,75 @@ TEXT = {
 
 DISPLAY_NAMES = {
     "Blossom_end_rot": (
-        "Blossom-end Rot", "پھول والے سرے کا سڑاؤ"
+        "Blossom-end Rot",
+        "پھول والے سرے کا سڑاؤ"
     ),
     "Early_Blight": (
-        "Early Blight", "ابتدائی جھلساؤ"
+        "Early Blight",
+        "ابتدائی جھلساؤ"
     ),
     "Late_Blight": (
-        "Late Blight", "پچھیتی جھلساؤ"
+        "Late Blight",
+        "پچھیتی جھلساؤ"
     ),
     "fusarium_crown_rot": (
-        "Fusarium Crown Rot", "فیوزیریم سے نچلے تنے کا سڑاؤ"
+        "Fusarium Crown Rot",
+        "فیوزیریم سے نچلے تنے کا سڑاؤ"
     ),
     "fusarium_wilt": (
-        "Fusarium Wilt", "فیوزیریم سے مرجھاؤ"
+        "Fusarium Wilt",
+        "فیوزیریم سے مرجھاؤ"
     ),
     "healthy_root": (
-        "Healthy Root", "صحت مند جڑ"
+        "Healthy Root",
+        "صحت مند جڑ"
     ),
     "phytophthora_rot": (
-        "Phytophthora Root Rot", "فائٹوفتھورا سے جڑوں کا سڑاؤ"
+        "Phytophthora Root Rot",
+        "فائٹوفتھورا سے جڑوں کا سڑاؤ"
     ),
     "pythium_root_rot": (
-        "Pythium Root Rot", "پائتھیم سے جڑوں کا سڑاؤ"
+        "Pythium Root Rot",
+        "پائتھیم سے جڑوں کا سڑاؤ"
     ),
     "rhizoctonia_rot": (
-        "Rhizoctonia Rot", "رائزوکٹونیا سے جڑوں کا سڑاؤ"
+        "Rhizoctonia Rot",
+        "رائزوکٹونیا سے جڑوں کا سڑاؤ"
     ),
     "root_knot_nematode": (
-        "Root-knot Nematode", "جڑوں میں گانٹھ پیدا کرنے والا نیماٹوڈ"
+        "Root-knot Nematode",
+        "جڑوں میں گانٹھ پیدا کرنے والا نیماٹوڈ"
     ),
     "verticillium_wilt": (
-        "Verticillium Wilt", "ورٹیسیلیم سے مرجھاؤ"
+        "Verticillium Wilt",
+        "ورٹیسیلیم سے مرجھاؤ"
     ),
     "Tomato Yellow Leaf Curl Virus": (
-        "Tomato Yellow Leaf Curl Virus", "ٹماٹر کے پتوں کے مڑنے کا وائرس"
+        "Tomato Yellow Leaf Curl Virus",
+        "ٹماٹر کے پتوں کے مڑنے کا وائرس"
     ),
     "Tomato Mosaic Virus": (
-        "Tomato Mosaic Virus", "ٹماٹر موزیک وائرس"
+        "Tomato Mosaic Virus",
+        "ٹماٹر موزیک وائرس"
     ),
     "Septoria Leaf Spot": (
-        "Septoria Leaf Spot", "سیپٹوریا پتوں کے دھبے"
+        "Septoria Leaf Spot",
+        "سیپٹوریا پتوں کے دھبے"
     ),
     "Leaf Miner Damage": (
-        "Leaf Miner Damage", "پتوں میں سرنگ بنانے والے کیڑے کا نقصان"
+        "Leaf Miner Damage",
+        "پتوں میں سرنگ بنانے والے کیڑے کا نقصان"
     ),
     "Whitefly Damage": (
-        "Whitefly Damage", "سفید مکھی کا نقصان"
+        "Whitefly Damage",
+        "سفید مکھی کا نقصان"
     ),
     "Spider Mites": (
-        "Spider Mite Damage", "مائٹس کا نقصان"
+        "Spider Mite Damage",
+        "مائٹس کا نقصان"
     )
 }
+
 
 # =========================================================
 # DISEASE REASONS
@@ -207,133 +221,135 @@ DISPLAY_NAMES = {
 
 REASONS = {
     "Bacterial Spot": (
-        "Dark bacterial spots and sometimes yellow areas on leaves.",
-        "پتوں پر بیکٹیریا سے بننے والے سیاہ دھبے اور بعض اوقات پیلے حصے۔"
+        "Bacterial infection causing dark spots on leaves.",
+        "بیکٹیریا کا انفیکشن پتوں پر سیاہ دھبے پیدا کرتا ہے۔"
     ),
     "Early Blight": (
-        "Brown leaf lesions, often showing circular concentric rings.",
-        "پتوں پر بھورے دھبے جن میں اکثر گول حلقے نظر آتے ہیں۔"
+        "Fungal infection favoured by warm and humid conditions.",
+        "گرم اور مرطوب موسم میں فنگس کا انفیکشن اس بیماری کا سبب بنتا ہے۔"
     ),
     "Healthy": (
         "The model did not identify symptoms of the trained diseases.",
         "ماڈل نے تربیت یافتہ بیماریوں کی علامات شناخت نہیں کیں۔"
     ),
     "Late Blight": (
-        "Water-soaked leaf lesions that can spread rapidly in humid conditions.",
-        "پتوں پر پانی جیسے گیلے دھبے جو مرطوب موسم میں پھیل سکتے ہیں۔"
+        "A pathogen infection favoured by cool and wet conditions.",
+        "ٹھنڈا اور نم موسم اس بیماری کے پھیلاؤ میں مدد دیتا ہے۔"
     ),
     "Leaf Miner Damage": (
-        "Winding tunnels made by insect larvae inside leaf tissue.",
-        "کیڑے کی سنڈی کے باعث پتوں کے اندر بننے والی ٹیڑھی میڑھی سرنگیں۔"
+        "Insect larvae create tunnels inside leaf tissue.",
+        "کیڑے کی سنڈیاں پتوں کے اندر سرنگیں بناتی ہیں۔"
     ),
     "Leaf Mold": (
-        "Yellow patches on upper leaf surfaces and mold growth underneath.",
-        "پتے کے اوپر پیلے دھبے اور نچلی سطح پر پھپھوندی۔"
+        "High humidity and poor air circulation encourage fungal growth.",
+        "زیادہ نمی اور ہوا کی کم آمدورفت فنگس کو بڑھاتی ہے۔"
     ),
     "Powdery Mildew": (
-        "White powder-like patches on leaf surfaces.",
-        "پتوں کی سطح پر سفید پاؤڈر جیسے دھبے۔"
+        "Fungal infection favoured by suitable humidity and crop conditions.",
+        "موزوں نمی اور فصل کے حالات میں فنگس کا انفیکشن ہوتا ہے۔"
     ),
     "Septoria Leaf Spot": (
-        "Small circular spots with pale centres and dark margins.",
-        "چھوٹے گول دھبے جن کے درمیان ہلکا اور کنارے گہرے ہوتے ہیں۔"
+        "Fungal spores spread through splashing water and infected debris.",
+        "فنگس کے ذرات پانی کے چھینٹوں اور متاثرہ باقیات سے پھیلتے ہیں۔"
     ),
     "Spider Mites": (
-        "Fine stippling, bronzing and sometimes webbing on leaves.",
-        "پتوں پر باریک نقطے، کانسی جیسا رنگ اور بعض اوقات جالا۔"
+        "Hot and dry conditions can favour mite outbreaks.",
+        "گرم اور خشک موسم میں مائٹس کی تعداد بڑھ سکتی ہے۔"
     ),
     "Target Spot": (
-        "Brown circular lesions, sometimes with concentric patterns.",
-        "پتوں پر بھورے گول دھبے جن میں بعض اوقات حلقے بن جاتے ہیں۔"
+        "Fungal infection and favourable moisture conditions.",
+        "فنگس کا انفیکشن اور نمی والے موزوں حالات اس بیماری کا سبب بنتے ہیں۔"
     ),
     "Tomato Mosaic Virus": (
-        "Mosaic patterns, mottling and distorted leaf appearance.",
-        "پتوں پر مختلف رنگوں کے نقش، دھبے اور ٹیڑھی شکل۔"
+        "The virus spreads through infected plant material and contaminated tools.",
+        "یہ وائرس متاثرہ پودوں اور آلودہ اوزاروں کے ذریعے پھیل سکتا ہے۔"
     ),
     "Tomato Yellow Leaf Curl Virus": (
-        "Leaf curling, yellowing and stunted plant growth.",
-        "پتوں کا مڑنا، پیلا ہونا اور پودے کی بڑھوتری رک جانا۔"
+        "The virus is mainly transmitted by whiteflies.",
+        "یہ وائرس زیادہ تر سفید مکھی کے ذریعے منتقل ہوتا ہے۔"
     ),
     "Whitefly Damage": (
-        "White insects under leaves, yellowing and sticky honeydew.",
-        "پتوں کے نیچے سفید چھوٹے کیڑے، پیلاہٹ اور چپچپا مادہ۔"
+        "Whiteflies feed on plant sap and may transmit viruses.",
+        "سفید مکھی پودے کا رس چوستی ہے اور وائرس بھی منتقل کر سکتی ہے۔"
     ),
     "Anthracnose": (
-        "Sunken dark lesions, especially on ripening tomato fruit.",
-        "خصوصاً پکنے والے ٹماٹر پر دھنسے ہوئے سیاہ دھبے۔"
+        "Fungal infection affecting tomato fruit.",
+        "فنگس کا انفیکشن ٹماٹر کے پھل کو متاثر کرتا ہے۔"
     ),
     "Blossom_end_rot": (
-        "Dark, sunken patches at the blossom end of the fruit.",
-        "پھل کے نچلے سرے پر سیاہ اور دھنسے ہوئے دھبے۔"
+        "Irregular water supply and calcium transport problems.",
+        "پانی کی کمی بیشی اور کیلشیم کی ترسیل میں مسئلہ اس کا سبب بن سکتا ہے۔"
     ),
     "Cracking": (
-        "Visible splits or cracks across the tomato fruit surface.",
-        "ٹماٹر کے پھل کی سطح پر نظر آنے والی دراڑیں یا شگاف۔"
+        "Rapid fruit growth and sudden changes in water availability.",
+        "پھل کی تیز بڑھوتری اور پانی کی مقدار میں اچانک تبدیلی سے دراڑیں پڑ سکتی ہیں۔"
     ),
     "Early_Blight": (
-        "Dark lesions and decay-like damage on fruit.",
-        "پھل پر گہرے دھبے اور گلنے سڑنے جیسا نقصان۔"
+        "Fungal infection causing dark lesions and fruit damage.",
+        "فنگس کا انفیکشن پھل پر گہرے دھبے اور نقصان پیدا کرتا ہے۔"
     ),
     "Fruitworm": (
-        "Entry holes, feeding damage and damaged fruit tissue.",
-        "پھل میں سوراخ، کیڑے کے کھانے کے نشانات اور اندرونی نقصان۔"
+        "Fruit-feeding insect larvae damage tomato tissue.",
+        "کیڑے کی سنڈیاں ٹماٹر کے پھل کو نقصان پہنچاتی ہیں۔"
     ),
     "Late_Blight": (
-        "Water-soaked lesions and fruit decay.",
-        "پھل پر پانی جیسے دھبے اور گلنے کی علامات۔"
+        "Pathogen infection favoured by wet conditions.",
+        "نم حالات میں بیماری پیدا کرنے والے جرثومے کا پھیلاؤ ہوتا ہے۔"
     ),
     "Mold": (
-        "Visible mold-like growth or fruit decay.",
-        "پھل پر پھپھوندی جیسی تہہ یا گلنے سڑنے کی علامات۔"
+        "Possible fungal or storage-related decay.",
+        "فنگس یا ذخیرہ کرنے سے متعلق خرابی پھل کو خراب کر سکتی ہے۔"
     ),
     "fusarium_crown_rot": (
-        "Crown lesions, wilting or decline near the lower stem.",
-        "نچلے تنے کے قریب دھبے، مرجھانا یا پودے کی کمزوری۔"
+        "Soil-borne Fusarium fungus.",
+        "مٹی میں موجود فیوزیریم فنگس اس بیماری کا سبب بنتی ہے۔"
     ),
     "fusarium_wilt": (
-        "Yellowing and wilting associated with impaired water movement.",
-        "پتوں کا پیلا ہونا اور پانی کی ترسیل متاثر ہونے سے مرجھانا۔"
+        "Soil-borne Fusarium infection.",
+        "مٹی میں موجود فیوزیریم فنگس پودے کو مرجھا سکتی ہے۔"
     ),
     "healthy_root": (
         "The model detected the healthy-root category.",
         "ماڈل نے جڑ کو صحت مند قرار دیا ہے۔"
     ),
     "phytophthora_rot": (
-        "Root decay, discolouration and wilting associated with wet soil.",
-        "گیلی مٹی سے وابستہ جڑوں کا گلنا، رنگ بدلنا اور مرجھانا۔"
+        "Wet soil and Phytophthora infection.",
+        "گیلی مٹی اور فائٹوفتھورا کا انفیکشن جڑوں کو متاثر کرتا ہے۔"
     ),
     "pythium_root_rot": (
-        "Soft, discoloured or decaying root tissue.",
-        "جڑوں کا نرم ہونا، رنگ بدلنا یا گلنا۔"
+        "Pythium infection and excessive moisture.",
+        "پائتھیم کا انفیکشن اور ضرورت سے زیادہ نمی جڑوں کو متاثر کرتی ہے۔"
     ),
     "rhizoctonia_rot": (
-        "Brown lesions and damaged root tissue.",
-        "جڑوں پر بھورے دھبے اور ٹشو کو نقصان۔"
+        "Rhizoctonia fungus in soil.",
+        "مٹی میں موجود رائزوکٹونیا فنگس جڑوں کو نقصان پہنچاتی ہے۔"
     ),
     "root_knot_nematode": (
-        "Swollen root areas or galls caused by root-knot nematodes.",
-        "روٹ ناٹ نیماٹوڈ کے باعث جڑوں پر گانٹھیں یا سوجن۔"
+        "Root-knot nematode infestation.",
+        "روٹ ناٹ نیماٹوڈ کا حملہ جڑوں پر گانٹھیں بناتا ہے۔"
     ),
     "unknown": (
-        "The root model could not match the condition to a named disease.",
-        "جڑ کا ماڈل اس کیفیت کو کسی مخصوص بیماری سے نہیں ملا سکا۔"
+        "The root model could not identify a specific disease.",
+        "جڑ کا ماڈل کسی مخصوص بیماری کی شناخت نہیں کر سکا۔"
     ),
     "verticillium_wilt": (
-        "Yellowing and wilting associated with vascular damage.",
-        "پودے کی پانی کی نالیوں کو نقصان پہنچنے سے پیلاہٹ اور مرجھانا۔"
+        "Verticillium fungus in soil.",
+        "مٹی میں موجود ورٹیسیلیم فنگس پودے کو مرجھا سکتی ہے۔"
     )
 }
+
 
 # =========================================================
 # HELPER FUNCTIONS
 # =========================================================
 
 def display_name(name, language):
-    en, ur = DISPLAY_NAMES.get(
+    english, urdu = DISPLAY_NAMES.get(
         name,
         (name.replace("_", " "), name.replace("_", " "))
     )
-    return en if language == "English" else ur
+
+    return english if language == "English" else urdu
 
 
 def get_reason(name, language):
@@ -341,12 +357,14 @@ def get_reason(name, language):
         return TEXT[language]["not_available"]
 
     reason = REASONS[name]
+
     return reason[0] if language == "English" else reason[1]
 
 
 def reset_application():
-    for key in [
+    keys = [
         "stage",
+        "input_mode",
         "image_bytes",
         "image_hash",
         "validation_done",
@@ -355,11 +373,22 @@ def reset_application():
         "prediction",
         "confidence",
         "prediction_part",
-        "root_image"
-    ]:
+        "upload_version",
+        "camera_version"
+    ]
+
+    for key in keys:
         st.session_state.pop(key, None)
 
     st.session_state["stage"] = "upload"
+    st.session_state["upload_version"] = 0
+    st.session_state["camera_version"] = 0
+
+
+def get_image():
+    return Image.open(
+        io.BytesIO(st.session_state["image_bytes"])
+    ).convert("RGB")
 
 
 # =========================================================
@@ -368,6 +397,7 @@ def reset_application():
 
 @st.cache_resource
 def load_models():
+
     validator = tf.keras.models.load_model(
         os.path.join(MODEL_DIR, "binary_validator_best.keras")
     )
@@ -392,6 +422,7 @@ def load_models():
 # =========================================================
 
 def prepare_image(image):
+
     return np.asarray(
         image.convert("RGB").resize((224, 224)),
         dtype=np.float32
@@ -403,11 +434,17 @@ def prepare_image(image):
 # =========================================================
 
 def validate_tomato(image, validator):
+
     arr = prepare_image(image)
+
     arr = preprocess_input(arr.copy())
+
     arr = np.expand_dims(arr, axis=0)
 
-    prediction = validator.predict(arr, verbose=0)
+    prediction = validator.predict(
+        arr,
+        verbose=0
+    )
 
     score = float(
         np.asarray(prediction).reshape(-1)[0]
@@ -416,7 +453,13 @@ def validate_tomato(image, validator):
     if not np.isfinite(score) or score < 0 or score > 1:
         raise ValueError("Invalid validator prediction score.")
 
-    return score, score >= VALIDATION_THRESHOLD
+    # IMPORTANT:
+    # Images below 90% are rejected.
+    # A 53.1% image cannot pass this condition.
+
+    valid = score >= VALIDATION_THRESHOLD
+
+    return score, valid
 
 
 # =========================================================
@@ -424,6 +467,7 @@ def validate_tomato(image, validator):
 # =========================================================
 
 def classify_image(image, model, classes, use_preprocessing):
+
     arr = prepare_image(image)
 
     if use_preprocessing:
@@ -431,7 +475,10 @@ def classify_image(image, model, classes, use_preprocessing):
 
     arr = np.expand_dims(arr, axis=0)
 
-    prediction = model.predict(arr, verbose=0)[0]
+    prediction = model.predict(
+        arr,
+        verbose=0
+    )[0]
 
     if len(prediction) != len(classes):
         raise ValueError(
@@ -453,6 +500,12 @@ def classify_image(image, model, classes, use_preprocessing):
 if "stage" not in st.session_state:
     st.session_state["stage"] = "upload"
 
+if "upload_version" not in st.session_state:
+    st.session_state["upload_version"] = 0
+
+if "camera_version" not in st.session_state:
+    st.session_state["camera_version"] = 0
+
 
 # =========================================================
 # APPLICATION HEADER
@@ -468,68 +521,96 @@ language = st.selectbox(
 t = TEXT[language]
 
 st.write(t["subtitle"])
+
 st.divider()
 
 
 # =========================================================
-# PAGE 1: IMAGE UPLOAD OR CAMERA
+# PAGE 1: UPLOAD IMAGE OR CAMERA
 # =========================================================
 
 if st.session_state["stage"] == "upload":
 
-    st.subheader(t["select_image"])
-
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown(f"**{t['upload']}**")
-
-        uploaded = st.file_uploader(
+        if st.button(
             t["upload"],
-            type=["jpg", "jpeg", "png"],
-            key="new_upload"
-        )
+            use_container_width=True
+        ):
+            st.session_state["input_mode"] = "upload"
+            st.rerun()
 
     with col2:
-        st.markdown(f"**{t['camera']}**")
-
-        camera = st.camera_input(
+        if st.button(
             t["camera"],
-            key="new_camera"
+            use_container_width=True
+        ):
+            st.session_state["input_mode"] = "camera"
+            st.rerun()
+
+    input_mode = st.session_state.get("input_mode")
+
+    # Only show the selected input widget.
+
+    if input_mode == "upload":
+
+        uploaded = st.file_uploader(
+            t["select_image"],
+            type=["jpg", "jpeg", "png"],
+            key=f"upload_{st.session_state['upload_version']}"
         )
 
-    selected_file = camera if camera is not None else uploaded
+        if uploaded is not None:
 
-    if selected_file is not None:
+            try:
+                image_bytes = uploaded.getvalue()
 
-        try:
-            image_bytes = selected_file.getvalue()
-            image = Image.open(
-                selected_file
-            ).convert("RGB")
+                image = Image.open(
+                    io.BytesIO(image_bytes)
+                ).convert("RGB")
 
-            st.session_state["image_bytes"] = image_bytes
+                st.session_state["image_bytes"] = image_bytes
 
-            st.session_state["image_hash"] = hashlib.sha256(
-                image_bytes
-            ).hexdigest()
+                st.session_state["image_hash"] = hashlib.sha256(
+                    image_bytes
+                ).hexdigest()
 
-            st.image(
-                image,
-                caption=t["select_image"],
-                use_container_width=True
-            )
-
-            if st.button(
-                t["next"],
-                type="primary",
-                use_container_width=True
-            ):
                 st.session_state["stage"] = "validation"
+
                 st.rerun()
 
-        except Exception as e:
-            st.error(f"{t['error']}: {e}")
+            except Exception as e:
+                st.error(f"{t['error']}: {e}")
+
+    elif input_mode == "camera":
+
+        camera_image = st.camera_input(
+            t["camera"],
+            key=f"camera_{st.session_state['camera_version']}"
+        )
+
+        if camera_image is not None:
+
+            try:
+                image_bytes = camera_image.getvalue()
+
+                image = Image.open(
+                    io.BytesIO(image_bytes)
+                ).convert("RGB")
+
+                st.session_state["image_bytes"] = image_bytes
+
+                st.session_state["image_hash"] = hashlib.sha256(
+                    image_bytes
+                ).hexdigest()
+
+                st.session_state["stage"] = "validation"
+
+                st.rerun()
+
+            except Exception as e:
+                st.error(f"{t['error']}: {e}")
 
 
 # =========================================================
@@ -538,21 +619,14 @@ if st.session_state["stage"] == "upload":
 
 elif st.session_state["stage"] == "validation":
 
-    st.subheader(t["validate"])
-
     if "image_bytes" not in st.session_state:
         reset_application()
         st.rerun()
 
-    image = Image.open(
-        __import__("io").BytesIO(
-            st.session_state["image_bytes"]
-        )
-    ).convert("RGB")
+    image = get_image()
 
     st.image(
         image,
-        caption=t["select_image"],
         use_container_width=True
     )
 
@@ -587,6 +661,7 @@ elif st.session_state["stage"] == "validation":
 
     if st.button(t["back"]):
         st.session_state["stage"] = "upload"
+        st.session_state.pop("input_mode", None)
         st.rerun()
 
 
@@ -596,26 +671,12 @@ elif st.session_state["stage"] == "validation":
 
 elif st.session_state["stage"] == "rejected":
 
-    st.subheader(t["invalid"])
-
-    image = Image.open(
-        __import__("io").BytesIO(
-            st.session_state["image_bytes"]
-        )
-    ).convert("RGB")
-
-    st.image(image, use_container_width=True)
-
     st.error(t["invalid"])
 
     st.metric(
-        t["validator_score"],
+        "Tomato Validation Score",
         f"{st.session_state['validation_score']:.2%}"
     )
-
-    st.caption(t["strict_note"])
-
-    st.warning(t["validation_failed"])
 
     if st.button(
         t["new_image"],
@@ -627,31 +688,21 @@ elif st.session_state["stage"] == "rejected":
 
 
 # =========================================================
-# PAGE 3: SELECT PLANT PART
+# PAGE 3: SELECT TOMATO PLANT PART
 # =========================================================
 
 elif st.session_state["stage"] == "part":
 
-    st.subheader(t["part"])
-
-    image = Image.open(
-        __import__("io").BytesIO(
-            st.session_state["image_bytes"]
-        )
-    ).convert("RGB")
+    image = get_image()
 
     st.image(
         image,
-        caption=t["valid"],
         use_container_width=True
     )
 
     st.success(t["valid"])
 
-    st.metric(
-        t["validator_score"],
-        f"{st.session_state['validation_score']:.2%}"
-    )
+    st.write(f"**{t['part']}**")
 
     part_labels = {
         "Leaf": t["leaf"],
@@ -664,54 +715,23 @@ elif st.session_state["stage"] == "part":
         t["part"],
         list(part_labels.keys()),
         horizontal=True,
-        format_func=lambda x: part_labels[x]
+        format_func=lambda x: part_labels[x],
+        label_visibility="collapsed"
     )
 
     st.session_state["selected_part"] = selected_part
 
     if selected_part == "Stem":
+
         st.warning(t["unavailable"])
 
     else:
+
         if st.button(
-            t["next"],
+            t["detect"],
             type="primary",
             use_container_width=True
         ):
-            st.session_state["stage"] = "result"
-            st.rerun()
-
-    if st.button(t["back"]):
-        st.session_state["stage"] = "upload"
-        st.rerun()
-
-
-# =========================================================
-# PAGE 4: DISEASE DETECTION RESULT
-# =========================================================
-
-elif st.session_state["stage"] == "result":
-
-    selected_part = st.session_state.get("selected_part")
-
-    image = Image.open(
-        __import__("io").BytesIO(
-            st.session_state["image_bytes"]
-        )
-    ).convert("RGB")
-
-    st.image(
-        image,
-        caption=t["result"],
-        use_container_width=True
-    )
-
-    if selected_part == "Stem":
-        st.warning(t["unavailable"])
-
-    else:
-
-        if "prediction" not in st.session_state:
 
             with st.spinner(t["analysing"]):
 
@@ -721,11 +741,8 @@ elif st.session_state["stage"] == "result":
 
                     name = None
                     confidence = None
-                    root_image = None
 
-                    # -------------------------------------
-                    # LEAF
-                    # -------------------------------------
+                    # LEAF MODEL
 
                     if selected_part == "Leaf":
 
@@ -736,9 +753,7 @@ elif st.session_state["stage"] == "result":
                             True
                         )
 
-                    # -------------------------------------
-                    # FRUIT
-                    # -------------------------------------
+                    # FRUIT MODEL
 
                     elif selected_part == "Fruit":
 
@@ -749,9 +764,7 @@ elif st.session_state["stage"] == "result":
                             False
                         )
 
-                    # -------------------------------------
-                    # ROOT
-                    # -------------------------------------
+                    # ROOT MODEL
 
                     elif selected_part == "Root":
 
@@ -784,71 +797,59 @@ elif st.session_state["stage"] == "result":
                                 "unknown"
                             )
 
-                            root_image = result.plot()
-
                     st.session_state["prediction"] = name
                     st.session_state["confidence"] = confidence
                     st.session_state["prediction_part"] = selected_part
-                    st.session_state["root_image"] = root_image
+
+                    st.session_state["stage"] = "result"
+
+                    st.rerun()
 
                 except Exception as e:
                     st.error(f"{t['error']}: {e}")
-                    st.stop()
 
-        # ---------------------------------------------
-        # SHOW RESULT
-        # ---------------------------------------------
+    if st.button(t["back"]):
+        st.session_state["stage"] = "upload"
+        st.session_state.pop("input_mode", None)
+        st.rerun()
 
-        name = st.session_state.get("prediction")
-        confidence = st.session_state.get("confidence")
 
-        st.divider()
+# =========================================================
+# PAGE 4: FINAL RESULT
+# =========================================================
+
+elif st.session_state["stage"] == "result":
+
+    name = st.session_state.get("prediction")
+
+    confidence = st.session_state.get("confidence")
+
+    if name is None:
+
+        st.warning(t["no_root"])
+
+    else:
+
         st.subheader(t["result"])
 
-        if st.session_state.get("root_image") is not None:
+        st.markdown(f"**{t['disease']}**")
 
-            st.image(
-                st.session_state["root_image"],
-                caption=t["result"],
-                use_container_width=True
+        st.markdown(
+            f"## {display_name(name, language)}"
+        )
+
+        if confidence is not None:
+
+            st.metric(
+                t["confidence"],
+                f"{confidence:.2%}"
             )
 
-        if name is None:
+        st.markdown(f"**{t['reason']}**")
 
-            st.warning(t["no_root"])
-
-        else:
-
-            st.markdown(f"### {t['disease']}")
-            st.markdown(f"## {display_name(name, language)}")
-
-            if confidence is not None:
-                st.metric(
-                    t["confidence"],
-                    f"{confidence:.2%}"
-                )
-
-            if name in ("Healthy", "healthy_root"):
-                st.success(t["healthy"])
-
-            elif name == "unknown":
-                st.warning(t["unknown"])
-
-            st.markdown(f"**{t['reason']}**")
-            st.write(get_reason(name, language))
-
-            if language == "English":
-                st.caption(
-                    "Note: This is an AI model prediction, not a laboratory "
-                    "diagnosis. Results may be incorrect and should be "
-                    "independently verified."
-                )
-            else:
-                st.caption(
-                    "نوٹ: یہ مصنوعی ذہانت کے ماڈل کی پیش گوئی ہے، "
-                    "لیبارٹری تشخیص نہیں۔ نتیجہ غلط بھی ہو سکتا ہے، "
-                    "اس لیے اس کی آزادانہ تصدیق ضروری ہے۔"
-                )
+        st.write(
+            get_reason(name, language)
+        )
 
     st.divider()
 
@@ -866,5 +867,5 @@ elif st.session_state["stage"] == "result":
 # =========================================================
 
 st.divider()
+
 st.caption(t["footer"])
-```
