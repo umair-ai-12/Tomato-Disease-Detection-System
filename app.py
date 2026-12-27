@@ -1,4 +1,3 @@
-```python
 import os
 import io
 import hashlib
@@ -1039,4 +1038,3 @@ st.markdown(
     f'<div class="footer">Build: {APP_BUILD_ID}</div>',
     unsafe_allow_html=True
 )
-```
