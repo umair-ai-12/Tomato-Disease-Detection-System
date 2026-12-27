@@ -396,7 +396,8 @@ DEFAULTS = {
     "validation_accepted": False,
     "selected_part": None,
     "result": None,
-    "upload_key": 0
+    "upload_key": 0,
+    "show_camera": False
 }
 
 for key, value in DEFAULTS.items():
@@ -652,22 +653,26 @@ div[data-testid="stFileUploader"] {{
 }}
 
 div[data-testid="stFileUploaderDropzone"] {{
-    background: transparent;
-    border: none;
+    background: transparent !important;
+    border: none !important;
     min-height: 55px;
-    padding: 4px;
+    padding: 5px !important;
 }}
 
 div[data-testid="stFileUploaderDropzone"] > div {{
     gap: 0;
 }}
 
+div[data-testid="stFileUploaderDropzoneInstructions"] {{
+    display: none !important;
+}}
+
 div[data-testid="stFileUploaderDropzone"] small {{
-    display: none;
+    display: none !important;
 }}
 
 div[data-testid="stFileUploaderDropzone"] span {{
-    display: none;
+    display: none !important;
 }}
 
 div[data-testid="stFileUploaderDropzone"] button {{
@@ -843,6 +848,7 @@ def reset_app():
     st.session_state.validation_accepted = False
     st.session_state.selected_part = None
     st.session_state.result = None
+    st.session_state.show_camera = False
     st.session_state.upload_key += 1
 
 
@@ -1065,6 +1071,10 @@ if st.session_state.page == "home":
 
     upload_col, camera_col = st.columns(2, gap="large")
 
+    # -----------------------------------------------------
+    # UPLOAD IMAGE CARD
+    # -----------------------------------------------------
+
     with upload_col:
 
         st.markdown(
@@ -1072,7 +1082,9 @@ if st.session_state.page == "home":
             <div class="upload-card">
                 <div class="card-icon">🖼️</div>
                 <div class="card-title">{T['upload']}</div>
-                <div class="card-description">{T['upload_help']}</div>
+                <div class="card-description">
+                    {T['upload_help']}
+                </div>
             </div>
             """,
             unsafe_allow_html=True
@@ -1086,13 +1098,26 @@ if st.session_state.page == "home":
         )
 
         if uploaded_file is not None:
+
             try:
                 image_bytes = uploaded_file.getvalue()
+
                 get_pil_image(image_bytes)
+
                 set_new_image(image_bytes)
+
+                st.session_state.show_camera = False
+
                 st.rerun()
+
             except Exception:
-                st.error("Invalid image file. Please select a valid image.")
+                st.error(
+                    "Invalid image file. Please select a valid image."
+                )
+
+    # -----------------------------------------------------
+    # CAMERA CARD
+    # -----------------------------------------------------
 
     with camera_col:
 
@@ -1101,26 +1126,55 @@ if st.session_state.page == "home":
             <div class="camera-card">
                 <div class="card-icon">📷</div>
                 <div class="card-title">{T['camera']}</div>
-                <div class="card-description">{T['camera_help']}</div>
+                <div class="card-description">
+                    {T['camera_help']}
+                </div>
             </div>
             """,
             unsafe_allow_html=True
         )
 
-        camera_file = st.camera_input(
-            "Open Camera",
-            key="camera_input",
-            label_visibility="collapsed"
-        )
+        if not st.session_state.show_camera:
 
-        if camera_file is not None:
-            try:
-                image_bytes = camera_file.getvalue()
-                get_pil_image(image_bytes)
-                set_new_image(image_bytes)
+            if st.button(
+                "📷 " + T["camera"],
+                key="open_camera_button",
+                use_container_width=True
+            ):
+                st.session_state.show_camera = True
                 st.rerun()
-            except Exception:
-                st.error("Unable to read camera image.")
+
+        else:
+
+            if st.button(
+                "✖ Close Camera",
+                key="close_camera_button",
+                use_container_width=True
+            ):
+                st.session_state.show_camera = False
+                st.rerun()
+
+            camera_file = st.camera_input(
+                "Capture Tomato Image",
+                key="camera_input",
+                label_visibility="collapsed"
+            )
+
+            if camera_file is not None:
+
+                try:
+                    image_bytes = camera_file.getvalue()
+
+                    get_pil_image(image_bytes)
+
+                    set_new_image(image_bytes)
+
+                    st.session_state.show_camera = False
+
+                    st.rerun()
+
+                except Exception:
+                    st.error("Unable to read camera image.")
 
     st.markdown(
         """
