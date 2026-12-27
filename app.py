@@ -26,7 +26,58 @@ MODEL_DIR = os.path.join(BASE, "models")
 VALIDATION_THRESHOLD = 0.55
 ROOT_CONFIDENCE_THRESHOLD = 0.25
 
-APP_BUILD_ID = "TOMATO-PREMIUM-UI-2026-12-27"
+APP_BUILD_ID = "TOMATO-PREMIUM-UI-2026-12-27-V2"
+
+
+# =========================================================
+# BACKGROUND IMAGES
+# =========================================================
+
+BACKGROUNDS = {
+    "home": (
+        "https://images.unsplash.com/photo-1546094096-0df4bcaaa337"
+        "?auto=format&fit=crop&w=2000&q=85"
+    ),
+    "preview": (
+        "https://images.unsplash.com/photo-1592841200221-a6898f307baa"
+        "?auto=format&fit=crop&w=2000&q=85"
+    ),
+    "rejected": (
+        "https://images.unsplash.com/photo-1592841200221-a6898f307baa"
+        "?auto=format&fit=crop&w=2000&q=85"
+    ),
+    "parts": (
+        "https://images.unsplash.com/photo-1546094096-0df4bcaaa337"
+        "?auto=format&fit=crop&w=2000&q=85"
+    ),
+    "detect": (
+        "https://images.unsplash.com/photo-1546094096-0df4bcaaa337"
+        "?auto=format&fit=crop&w=2000&q=85"
+    ),
+    "result": (
+        "https://images.unsplash.com/photo-1592841200221-a6898f307baa"
+        "?auto=format&fit=crop&w=2000&q=85"
+    )
+}
+
+PART_IMAGES = {
+    "Leaf": (
+        "https://images.unsplash.com/photo-1518977676601-b53f82aba655"
+        "?auto=format&fit=crop&w=700&q=85"
+    ),
+    "Fruit": (
+        "https://images.unsplash.com/photo-1546094096-0df4bcaaa337"
+        "?auto=format&fit=crop&w=700&q=85"
+    ),
+    "Root": (
+        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6"
+        "?auto=format&fit=crop&w=700&q=85"
+    ),
+    "Stem": (
+        "https://images.unsplash.com/photo-1497250681960-ef046c08a56e"
+        "?auto=format&fit=crop&w=700&q=85"
+    )
+}
 
 
 # =========================================================
@@ -80,17 +131,18 @@ ROOT_CLASSES = {
 TEXT = {
     "English": {
         "title": "Tomato Disease Detection System",
-        "subtitle": "Upload or capture a tomato plant image to detect diseases.",
+        "subtitle": "AI-Powered Plant Disease Detection",
+        "home_description": "Upload or capture a tomato plant image to detect diseases.",
         "upload": "Upload Image",
-        "camera": "Camera",
-        "preview": "Uploaded Image",
+        "camera": "Open Camera",
+        "preview": "Image Validation",
         "validate": "Validate Image",
         "validating": "Validating image...",
         "valid": "Tomato Plant Image Accepted!",
         "invalid": "This is a Non-Tomato Image!",
         "invalid_sub": "Please upload a correct tomato plant image.",
         "score": "Validation Score",
-        "part_question": "Which part of the tomato plant is shown in this image?",
+        "part_question": "Select Plant Part",
         "leaf": "Leaf",
         "fruit": "Fruit",
         "stem": "Stem",
@@ -103,30 +155,38 @@ TEXT = {
         "disease": "Disease Name",
         "confidence": "Confidence Score",
         "reason": "Why does this disease occur?",
-        "new_image": "Upload New Image",
+        "new_image": "Analyze Another Image",
         "try_again": "Try Again",
         "error": "Something went wrong while processing the image.",
         "healthy": "Healthy",
         "language": "Language",
         "back": "Back",
-        "select_part": "Select Plant Part",
+        "select_part": "Selected Plant Part",
         "result": "Detection Result",
-        "not_available": "This feature is not available yet."
+        "not_available": "This feature is not available yet.",
+        "change_image": "Change Image",
+        "upload_help": "Select a tomato plant image from your device",
+        "camera_help": "Capture a tomato plant image directly",
+        "choose": "Choose this plant part",
+        "accepted": "Image successfully validated",
+        "rejected": "Image validation failed",
+        "unknown": "Unknown condition"
     },
 
     "Urdu": {
         "title": "ٹماٹر کی بیماریوں کی شناخت کا نظام",
-        "subtitle": "بیماری کی شناخت کے لیے ٹماٹر کے پودے کی تصویر اپلوڈ کریں یا کیمرے سے لیں۔",
+        "subtitle": "مصنوعی ذہانت سے پودوں کی بیماریوں کی شناخت",
+        "home_description": "ٹماٹر کے پودے کی تصویر اپلوڈ کریں یا کیمرے سے لیں۔",
         "upload": "تصویر اپلوڈ کریں",
-        "camera": "کیمرہ",
-        "preview": "اپلوڈ کی گئی تصویر",
+        "camera": "کیمرہ کھولیں",
+        "preview": "تصویر کی تصدیق",
         "validate": "تصویر کی تصدیق کریں",
         "validating": "تصویر کی تصدیق کی جا رہی ہے...",
         "valid": "ٹماٹر کے پودے کی تصویر قبول کر لی گئی!",
         "invalid": "یہ ٹماٹر کے پودے کی تصویر نہیں ہے!",
         "invalid_sub": "براہِ کرم ٹماٹر کے پودے کی درست تصویر اپلوڈ کریں۔",
         "score": "تصویر کی تصدیق کا اسکور",
-        "part_question": "اس تصویر میں ٹماٹر کے پودے کا کون سا حصہ موجود ہے؟",
+        "part_question": "پودے کا حصہ منتخب کریں",
         "leaf": "پتا",
         "fruit": "پھل",
         "stem": "تنا",
@@ -139,15 +199,22 @@ TEXT = {
         "disease": "بیماری کا نام",
         "confidence": "اعتماد کا اسکور",
         "reason": "یہ بیماری کیوں ہوتی ہے؟",
-        "new_image": "نئی تصویر اپلوڈ کریں",
+        "new_image": "نئی تصویر کا تجزیہ کریں",
         "try_again": "دوبارہ کوشش کریں",
         "error": "تصویر پر کارروائی کرتے ہوئے مسئلہ پیش آیا۔",
         "healthy": "صحت مند",
         "language": "زبان",
         "back": "واپس",
-        "select_part": "پودے کا حصہ منتخب کریں",
+        "select_part": "منتخب کردہ حصہ",
         "result": "شناخت کا نتیجہ",
-        "not_available": "یہ سہولت ابھی دستیاب نہیں ہے۔"
+        "not_available": "یہ سہولت ابھی دستیاب نہیں ہے۔",
+        "change_image": "تصویر تبدیل کریں",
+        "upload_help": "اپنے آلے سے ٹماٹر کے پودے کی تصویر منتخب کریں",
+        "camera_help": "براہِ راست ٹماٹر کے پودے کی تصویر لیں",
+        "choose": "یہ حصہ منتخب کریں",
+        "accepted": "تصویر کی تصدیق کامیاب",
+        "rejected": "تصویر کی تصدیق ناکام",
+        "unknown": "نامعلوم کیفیت"
     }
 }
 
@@ -316,179 +383,6 @@ REASONS = {
 
 
 # =========================================================
-# CUSTOM CSS
-# =========================================================
-
-st.markdown("""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-    html, body, [class*="css"] {
-        font-family: 'Inter', sans-serif;
-    }
-
-    .stApp {
-        background:
-            radial-gradient(circle at 10% 5%, #e8f7ed 0, transparent 28%),
-            linear-gradient(180deg, #f8fcf9 0%, #ffffff 55%, #f4faf5 100%);
-    }
-
-    #MainMenu, footer, header {
-        visibility: hidden;
-    }
-
-    .block-container {
-        max-width: 850px;
-        padding-top: 1.2rem;
-        padding-bottom: 2rem;
-    }
-
-    .hero {
-        background: linear-gradient(135deg, #0b5737, #16834f);
-        color: white;
-        padding: 30px 24px;
-        border-radius: 22px;
-        text-align: center;
-        box-shadow: 0 12px 30px rgba(10, 80, 48, 0.16);
-        margin: 12px 0 22px 0;
-    }
-
-    .hero h1 {
-        color: white;
-        font-size: 30px;
-        font-weight: 800;
-        margin: 0 0 10px 0;
-    }
-
-    .hero p {
-        color: #e5f6eb;
-        font-size: 14px;
-        margin: 0;
-    }
-
-    .section-card {
-        background: white;
-        border: 1px solid #e2eee5;
-        border-radius: 18px;
-        padding: 22px;
-        box-shadow: 0 7px 22px rgba(22, 80, 45, 0.06);
-        margin: 12px 0;
-    }
-
-    .section-heading {
-        color: #145b39;
-        font-size: 20px;
-        font-weight: 750;
-        text-align: center;
-        margin-bottom: 8px;
-    }
-
-    .muted {
-        color: #64756a;
-        text-align: center;
-        font-size: 13px;
-    }
-
-    div.stButton > button {
-        width: 100%;
-        min-height: 48px;
-        border-radius: 12px;
-        border: 1px solid #16834f;
-        background: #16834f;
-        color: white;
-        font-weight: 700;
-        transition: 0.2s ease;
-    }
-
-    div.stButton > button:hover {
-        background: #0b5737;
-        border-color: #0b5737;
-        color: white;
-    }
-
-    div[data-testid="stFileUploader"] {
-        background: white;
-        border: 1px dashed #8bb99a;
-        border-radius: 14px;
-        padding: 12px;
-    }
-
-    div[data-testid="stCameraInput"] {
-        background: white;
-        border-radius: 14px;
-        padding: 10px;
-    }
-
-    .success-card {
-        background: #eaf8ef;
-        border: 1px solid #b9e4c6;
-        color: #145b39;
-        border-radius: 14px;
-        padding: 17px;
-        text-align: center;
-        font-weight: 700;
-        margin: 12px 0;
-    }
-
-    .error-card {
-        background: #fff0ef;
-        border: 1px solid #f2c5c1;
-        color: #a32d26;
-        border-radius: 14px;
-        padding: 17px;
-        text-align: center;
-        font-weight: 700;
-        margin: 12px 0;
-    }
-
-    .result-card {
-        background: white;
-        border: 1px solid #dcebe0;
-        border-radius: 18px;
-        padding: 22px;
-        text-align: center;
-        box-shadow: 0 8px 25px rgba(22, 80, 45, 0.07);
-        margin: 15px 0;
-    }
-
-    .result-name {
-        color: #145b39;
-        font-size: 26px;
-        font-weight: 800;
-        margin: 8px 0;
-    }
-
-    .confidence-number {
-        color: #16834f;
-        font-size: 34px;
-        font-weight: 800;
-    }
-
-    .reason-card {
-        background: #f0f8f2;
-        border-left: 4px solid #16834f;
-        border-radius: 10px;
-        padding: 17px;
-        color: #30483a;
-        margin: 12px 0;
-        line-height: 1.7;
-    }
-
-    .footer {
-        color: #7b8a80;
-        font-size: 12px;
-        text-align: center;
-        padding-top: 12px;
-    }
-
-    div[data-testid="stImage"] img {
-        border-radius: 16px;
-    }
-</style>
-""", unsafe_allow_html=True)
-
-
-# =========================================================
 # SESSION STATE
 # =========================================================
 
@@ -514,11 +408,11 @@ for key, value in DEFAULTS.items():
 # LANGUAGE SELECTOR
 # =========================================================
 
-language_col1, language_col2 = st.columns([3, 1])
+lang_col1, lang_col2 = st.columns([3, 1])
 
-with language_col2:
+with lang_col2:
     st.selectbox(
-        "Language",
+        "Language / زبان",
         ["English", "Urdu"],
         key="language"
     )
@@ -526,20 +420,414 @@ with language_col2:
 lang = st.session_state.language
 T = TEXT[lang]
 
+page = st.session_state.page
+
+if page in ["parts", "detect", "result"]:
+    background_url = (
+        PART_IMAGES.get(
+            st.session_state.selected_part,
+            BACKGROUNDS.get(page, BACKGROUNDS["home"])
+        )
+    )
+else:
+    background_url = BACKGROUNDS.get(page, BACKGROUNDS["home"])
+
 
 # =========================================================
-# HEADER
+# CUSTOM PREMIUM CSS
 # =========================================================
 
-st.markdown(
-    f"""
-    <div class="hero">
-        <h1>🍅 {T['title']}</h1>
-        <p>{T['subtitle']}</p>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown(f"""
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {{
+    --neon: #00F58A;
+    --green: #00B967;
+    --red: #FF263F;
+    --dark: #030B09;
+    --panel: rgba(3, 18, 14, 0.91);
+    --text: #F7FFF9;
+}}
+
+html, body, [class*="css"] {{
+    font-family: 'Inter', sans-serif;
+}}
+
+.stApp {{
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 8, 6, 0.91),
+            rgba(0, 12, 9, 0.78),
+            rgba(0, 7, 6, 0.92)
+        ),
+        url("{background_url}");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}}
+
+#MainMenu, footer, header {{
+    visibility: hidden;
+}}
+
+.block-container {{
+    max-width: 1050px;
+    padding-top: 1.1rem;
+    padding-bottom: 2.5rem;
+}}
+
+h1, h2, h3, p, label, span {{
+    color: var(--text);
+}}
+
+div[data-testid="stSelectbox"] label {{
+    color: #D7FFE8 !important;
+    font-weight: 700;
+}}
+
+div[data-testid="stSelectbox"] > div > div {{
+    background: rgba(0, 18, 13, 0.95);
+    border: 1px solid #00C978;
+    border-radius: 14px;
+    color: white;
+}}
+
+.hero {{
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 32px 18px;
+    margin: 12px 0 25px 0;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 245, 138, 0.6);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0, 25, 17, 0.91),
+            rgba(0, 9, 7, 0.86)
+        );
+    box-shadow:
+        0 0 28px rgba(0, 255, 128, 0.15),
+        inset 0 0 25px rgba(0, 255, 128, 0.06);
+}}
+
+.hero h1 {{
+    font-size: clamp(26px, 5vw, 43px);
+    line-height: 1.2;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin: 10px 0;
+    text-shadow: 0 0 18px rgba(0, 255, 130, 0.3);
+}}
+
+.hero h1 span {{
+    color: var(--neon);
+}}
+
+.hero p {{
+    font-size: 14px;
+    color: #C7E9D5;
+    margin: 8px 0 0 0;
+}}
+
+.hero-chip {{
+    display: inline-block;
+    color: #00F58A;
+    border: 1px solid rgba(0, 245, 138, 0.5);
+    background: rgba(0, 100, 55, 0.22);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}}
+
+.section-card {{
+    background: rgba(0, 15, 11, 0.91);
+    border: 1px solid rgba(0, 245, 138, 0.55);
+    border-radius: 20px;
+    padding: 22px;
+    margin: 16px 0;
+    box-shadow:
+        0 0 22px rgba(0, 245, 138, 0.09),
+        inset 0 0 20px rgba(0, 245, 138, 0.04);
+}}
+
+.section-heading {{
+    font-size: 23px;
+    font-weight: 850;
+    color: #FFFFFF;
+    text-align: center;
+    margin: 8px 0 12px 0;
+}}
+
+.muted {{
+    color: #BDD0C5;
+    text-align: center;
+    font-size: 13px;
+}}
+
+.upload-card {{
+    background:
+        linear-gradient(
+            145deg,
+            rgba(0, 70, 42, 0.92),
+            rgba(0, 13, 10, 0.96)
+        );
+    border: 2px solid #00EF87;
+    border-radius: 23px;
+    padding: 20px 16px;
+    min-height: 175px;
+    text-align: center;
+    box-shadow:
+        0 0 22px rgba(0, 255, 130, 0.22),
+        inset 0 0 24px rgba(0, 255, 130, 0.08);
+}}
+
+.camera-card {{
+    background:
+        linear-gradient(
+            145deg,
+            rgba(105, 0, 20, 0.88),
+            rgba(20, 0, 8, 0.97)
+        );
+    border: 2px solid #FF2845;
+    border-radius: 23px;
+    padding: 20px 16px;
+    min-height: 175px;
+    text-align: center;
+    box-shadow:
+        0 0 22px rgba(255, 30, 65, 0.2),
+        inset 0 0 24px rgba(255, 30, 65, 0.07);
+}}
+
+.card-icon {{
+    font-size: 48px;
+    margin-bottom: 7px;
+}}
+
+.card-title {{
+    color: white;
+    font-size: 21px;
+    font-weight: 850;
+}}
+
+.card-description {{
+    color: #D3E5DB;
+    font-size: 12px;
+    margin-top: 8px;
+}}
+
+div.stButton > button {{
+    width: 100%;
+    min-height: 49px;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #00C86A, #00F58A);
+    border: 1px solid #00FF91;
+    color: #00170B;
+    font-size: 15px;
+    font-weight: 850;
+    box-shadow: 0 0 16px rgba(0, 245, 138, 0.19);
+    transition: all 0.2s ease;
+}}
+
+div.stButton > button:hover {{
+    background: linear-gradient(110deg, #00F58A, #00B967);
+    color: #00170B;
+    border-color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(0, 245, 138, 0.36);
+}}
+
+div[data-testid="stFileUploader"] {{
+    background: rgba(0, 20, 14, 0.95);
+    border: 2px solid #00D978;
+    border-radius: 15px;
+    padding: 9px;
+}}
+
+div[data-testid="stFileUploaderDropzone"] {{
+    background: transparent;
+    border: none;
+    min-height: 55px;
+    padding: 4px;
+}}
+
+div[data-testid="stFileUploaderDropzone"] > div {{
+    gap: 0;
+}}
+
+div[data-testid="stFileUploaderDropzone"] small {{
+    display: none;
+}}
+
+div[data-testid="stFileUploaderDropzone"] span {{
+    display: none;
+}}
+
+div[data-testid="stFileUploaderDropzone"] button {{
+    background: linear-gradient(110deg, #00C86A, #00F58A) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+    min-height: 45px !important;
+    color: #00170B !important;
+    font-weight: 850 !important;
+}}
+
+div[data-testid="stFileUploader"] section {{
+    color: white;
+}}
+
+div[data-testid="stCameraInput"] {{
+    background: rgba(10, 0, 5, 0.9);
+    border: 2px solid #FF2845;
+    border-radius: 16px;
+    padding: 12px;
+}}
+
+div[data-testid="stCameraInput"] button {{
+    background: linear-gradient(110deg, #D9002B, #FF2845) !important;
+    border: 1px solid #FF5268 !important;
+    border-radius: 12px !important;
+    color: white !important;
+    font-weight: 800 !important;
+}}
+
+div[data-testid="stImage"] img {{
+    border-radius: 19px;
+    border: 1px solid rgba(0, 245, 138, 0.55);
+    box-shadow: 0 0 23px rgba(0, 245, 138, 0.15);
+}}
+
+.status-success {{
+    background: rgba(0, 95, 50, 0.86);
+    border: 1px solid #00F58A;
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 0 20px rgba(0, 245, 138, 0.13);
+    margin: 14px 0;
+}}
+
+.status-error {{
+    background: rgba(100, 0, 17, 0.88);
+    border: 1px solid #FF334F;
+    color: white;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 14px 0;
+}}
+
+.part-card {{
+    background: rgba(0, 15, 11, 0.92);
+    border: 1px solid rgba(0, 245, 138, 0.75);
+    border-radius: 17px;
+    overflow: hidden;
+    text-align: center;
+    margin-bottom: 10px;
+    box-shadow: 0 0 15px rgba(0, 245, 138, 0.1);
+}}
+
+.part-card img {{
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+}}
+
+.part-card-title {{
+    padding: 12px 5px;
+    color: white;
+    font-size: 18px;
+    font-weight: 850;
+}}
+
+.result-card {{
+    background: rgba(0, 13, 10, 0.94);
+    border: 2px solid #00E984;
+    border-radius: 23px;
+    padding: 25px 18px;
+    text-align: center;
+    margin: 15px 0;
+    box-shadow:
+        0 0 25px rgba(0, 245, 138, 0.17),
+        inset 0 0 20px rgba(0, 245, 138, 0.04);
+}}
+
+.result-name {{
+    color: #00F58A;
+    font-size: clamp(23px, 5vw, 33px);
+    font-weight: 900;
+    margin: 13px 0;
+}}
+
+.confidence-number {{
+    color: #00F58A;
+    font-size: 38px;
+    font-weight: 900;
+    text-shadow: 0 0 18px rgba(0, 245, 138, 0.4);
+}}
+
+.result-label {{
+    color: #C7D9CF;
+    font-size: 13px;
+}}
+
+.reason-card {{
+    background: rgba(3, 18, 14, 0.95);
+    border: 1px solid rgba(255, 204, 0, 0.65);
+    border-left: 5px solid #FFD42A;
+    border-radius: 15px;
+    padding: 19px;
+    color: #F4F7F5;
+    line-height: 1.85;
+    margin: 15px 0;
+}}
+
+.reason-title {{
+    color: #FFD42A;
+    font-size: 18px;
+    font-weight: 850;
+    margin-bottom: 8px;
+}}
+
+.footer {{
+    color: #9AB8A7;
+    font-size: 12px;
+    text-align: center;
+    padding: 12px 0;
+}}
+
+div[data-testid="stMetric"] {{
+    background: rgba(0, 22, 15, 0.9);
+    border: 1px solid #00C978;
+    border-radius: 14px;
+    padding: 12px;
+}}
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {{
+    color: #00F58A !important;
+}}
+
+hr {{
+    border-color: rgba(0, 245, 138, 0.3);
+}}
+
+</style>
+""", unsafe_allow_html=True)
 
 
 # =========================================================
@@ -563,8 +851,7 @@ def get_image_hash(image_bytes):
 
 
 def get_pil_image(image_bytes):
-    image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    return image
+    return Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
 
 def prepare_mobilenet_image(image, size=(224, 224)):
@@ -579,6 +866,56 @@ def prepare_scaled_image(image, size=(224, 224)):
     array = np.array(image, dtype=np.float32) / 255.0
     array = np.expand_dims(array, axis=0)
     return array
+
+
+def set_new_image(image_bytes):
+    st.session_state.image_bytes = image_bytes
+    st.session_state.image_hash = get_image_hash(image_bytes)
+    st.session_state.validation_score = None
+    st.session_state.validation_done = False
+    st.session_state.validation_accepted = False
+    st.session_state.selected_part = None
+    st.session_state.result = None
+    st.session_state.page = "preview"
+
+
+def get_reason(disease):
+    reason_data = REASONS.get(disease)
+
+    if reason_data:
+        return reason_data.get(lang, reason_data.get("English", ""))
+
+    if lang == "Urdu":
+        return "اس بیماری کی وجہ سے متعلق معلومات فی الحال دستیاب نہیں ہیں۔"
+
+    return "Information about the cause of this condition is currently unavailable."
+
+
+def show_header():
+    st.markdown(
+        f"""
+        <div class="hero">
+            <div class="hero-chip">✦ AI POWERED PLANT HEALTH ANALYSIS ✦</div>
+            <h1>🍅 Tomato <span>Disease</span><br>Detection System</h1>
+            <p>{T['subtitle']}</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+def show_part_card(part, emoji, description):
+    image_url = PART_IMAGES[part]
+
+    st.markdown(
+        f"""
+        <div class="part-card">
+            <img src="{image_url}" alt="{part}">
+            <div class="part-card-title">{emoji} {part}</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # =========================================================
@@ -620,7 +957,6 @@ def validate_tomato_image(image):
     prediction = model.predict(processed, verbose=0)
 
     score = float(np.array(prediction).reshape(-1)[0])
-
     accepted = score >= VALIDATION_THRESHOLD
 
     return score, accepted
@@ -705,19 +1041,10 @@ def predict_root(image):
 
 
 # =========================================================
-# REASON LOOKUP
+# HEADER
 # =========================================================
 
-def get_reason(disease):
-    reason_data = REASONS.get(disease)
-
-    if reason_data:
-        return reason_data.get(lang, reason_data.get("English", ""))
-
-    if lang == "Urdu":
-        return "اس بیماری کی وجہ سے متعلق معلومات فی الحال دستیاب نہیں ہیں۔"
-
-    return "Information about the cause of this condition is currently unavailable."
+show_header()
 
 
 # =========================================================
@@ -729,56 +1056,82 @@ if st.session_state.page == "home":
     st.markdown(
         f"""
         <div class="section-card">
-            <div class="section-heading">🌱 {T['upload']} / {T['camera']}</div>
-            <div class="muted">{T['subtitle']}</div>
+            <div class="section-heading">🌱 Get Started</div>
+            <div class="muted">{T['home_description']}</div>
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    upload_col, camera_col = st.columns(2)
+    upload_col, camera_col = st.columns(2, gap="large")
 
     with upload_col:
-        st.markdown("### 📁 " + T["upload"])
+
+        st.markdown(
+            f"""
+            <div class="upload-card">
+                <div class="card-icon">🖼️</div>
+                <div class="card-title">{T['upload']}</div>
+                <div class="card-description">{T['upload_help']}</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
         uploaded_file = st.file_uploader(
-            T["upload"],
+            "Upload Image",
             type=["jpg", "jpeg", "png"],
             key=f"upload_{st.session_state.upload_key}",
             label_visibility="collapsed"
         )
 
         if uploaded_file is not None:
-            image_bytes = uploaded_file.getvalue()
-
-            st.session_state.image_bytes = image_bytes
-            st.session_state.image_hash = get_image_hash(image_bytes)
-            st.session_state.validation_done = False
-            st.session_state.validation_accepted = False
-            st.session_state.selected_part = None
-            st.session_state.result = None
-            st.session_state.page = "preview"
-            st.rerun()
+            try:
+                image_bytes = uploaded_file.getvalue()
+                get_pil_image(image_bytes)
+                set_new_image(image_bytes)
+                st.rerun()
+            except Exception:
+                st.error("Invalid image file. Please select a valid image.")
 
     with camera_col:
-        st.markdown("### 📷 " + T["camera"])
+
+        st.markdown(
+            f"""
+            <div class="camera-card">
+                <div class="card-icon">📷</div>
+                <div class="card-title">{T['camera']}</div>
+                <div class="card-description">{T['camera_help']}</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
         camera_file = st.camera_input(
-            T["camera"],
-            key="camera_input"
+            "Open Camera",
+            key="camera_input",
+            label_visibility="collapsed"
         )
 
         if camera_file is not None:
-            image_bytes = camera_file.getvalue()
+            try:
+                image_bytes = camera_file.getvalue()
+                get_pil_image(image_bytes)
+                set_new_image(image_bytes)
+                st.rerun()
+            except Exception:
+                st.error("Unable to read camera image.")
 
-            st.session_state.image_bytes = image_bytes
-            st.session_state.image_hash = get_image_hash(image_bytes)
-            st.session_state.validation_done = False
-            st.session_state.validation_accepted = False
-            st.session_state.selected_part = None
-            st.session_state.result = None
-            st.session_state.page = "preview"
-            st.rerun()
+    st.markdown(
+        """
+        <div class="footer">
+            🌿 Healthy Plants &nbsp; • &nbsp;
+            Better Harvest &nbsp; • &nbsp;
+            A Greener Future
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # =========================================================
@@ -788,7 +1141,12 @@ if st.session_state.page == "home":
 elif st.session_state.page == "preview":
 
     st.markdown(
-        f'<div class="section-heading">{T["preview"]}</div>',
+        f"""
+        <div class="section-card">
+            <div class="section-heading">🛡️ {T['preview']}</div>
+            <div class="muted">Review your image before validation</div>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
@@ -796,7 +1154,10 @@ elif st.session_state.page == "preview":
 
     st.image(image, use_container_width=True)
 
-    if st.button(T["validate"], use_container_width=True):
+    if st.button(
+        "🛡️ " + T["validate"],
+        use_container_width=True
+    ):
 
         with st.spinner(T["validating"]):
             try:
@@ -816,7 +1177,7 @@ elif st.session_state.page == "preview":
             except Exception as e:
                 st.error(f"{T['error']} {str(e)}")
 
-    if st.button(T["back"], key="preview_back"):
+    if st.button("← " + T["back"], key="preview_back"):
         reset_app()
         st.rerun()
 
@@ -829,11 +1190,20 @@ elif st.session_state.page == "rejected":
 
     image = get_pil_image(st.session_state.image_bytes)
 
+    st.markdown(
+        """
+        <div class="section-card">
+            <div class="section-heading">⚠️ Image Not Accepted</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
     st.image(image, use_container_width=True)
 
     st.markdown(
         f"""
-        <div class="error-card">
+        <div class="status-error">
             ❌ {T['invalid']}<br><br>
             {T['invalid_sub']}
         </div>
@@ -846,7 +1216,7 @@ elif st.session_state.page == "rejected":
     if score is not None:
         st.metric(T["score"], f"{score * 100:.2f}%")
 
-    if st.button(T["try_again"], use_container_width=True):
+    if st.button("🔄 " + T["try_again"], use_container_width=True):
         reset_app()
         st.rerun()
 
@@ -859,16 +1229,17 @@ elif st.session_state.page == "parts":
 
     image = get_pil_image(st.session_state.image_bytes)
 
-    st.image(image, use_container_width=True)
-
     st.markdown(
         f"""
-        <div class="success-card">
-            ✅ {T['valid']}
+        <div class="section-card">
+            <div class="section-heading">🌿 {T['valid']}</div>
+            <div class="muted">Your tomato plant image has passed validation</div>
         </div>
         """,
         unsafe_allow_html=True
     )
+
+    st.image(image, use_container_width=True)
 
     score = st.session_state.validation_score
 
@@ -876,33 +1247,48 @@ elif st.session_state.page == "parts":
         st.metric(T["score"], f"{score * 100:.2f}%")
 
     st.markdown(
-        f'<div class="section-heading">{T["part_question"]}</div>',
+        f"""
+        <div class="section-card">
+            <div class="section-heading">🌱 {T['part_question']}</div>
+            <div class="muted">Choose the plant part you want to analyze</div>
+        </div>
+        """,
         unsafe_allow_html=True
     )
 
-    part_col1, part_col2 = st.columns(2)
+    part_col1, part_col2 = st.columns(2, gap="large")
 
     with part_col1:
-        if st.button("🍃 " + T["leaf"], use_container_width=True):
+
+        show_part_card("Leaf", "🍃", "Tomato leaf")
+
+        if st.button("🍃 " + T["leaf"], key="leaf_select"):
             st.session_state.selected_part = "Leaf"
             st.session_state.page = "detect"
             st.rerun()
 
-        if st.button("🍅 " + T["fruit"], use_container_width=True):
+        show_part_card("Fruit", "🍅", "Tomato fruit")
+
+        if st.button("🍅 " + T["fruit"], key="fruit_select"):
             st.session_state.selected_part = "Fruit"
             st.session_state.page = "detect"
             st.rerun()
 
     with part_col2:
-        if st.button("🌿 " + T["stem"], use_container_width=True):
-            st.warning(T["stem_unavailable"])
 
-        if st.button("🌱 " + T["root"], use_container_width=True):
+        show_part_card("Root", "🌱", "Tomato roots")
+
+        if st.button("🌱 " + T["root"], key="root_select"):
             st.session_state.selected_part = "Root"
             st.session_state.page = "detect"
             st.rerun()
 
-    if st.button(T["new_image"], use_container_width=True):
+        show_part_card("Stem", "🌿", "Tomato stem")
+
+        if st.button("🌿 " + T["stem"], key="stem_select"):
+            st.warning(T["stem_unavailable"])
+
+    if st.button("🔄 " + T["new_image"], use_container_width=True):
         reset_app()
         st.rerun()
 
@@ -915,25 +1301,33 @@ elif st.session_state.page == "detect":
 
     image = get_pil_image(st.session_state.image_bytes)
 
-    st.image(image, use_container_width=True)
-
     selected_part = st.session_state.selected_part
+
+    part_emoji = {
+        "Leaf": "🍃",
+        "Fruit": "🍅",
+        "Root": "🌱",
+        "Stem": "🌿"
+    }.get(selected_part, "🌱")
 
     st.markdown(
         f"""
         <div class="section-card">
             <div class="section-heading">
-                {T['select_part']}: {selected_part}
+                {part_emoji} {T['select_part']}: {selected_part}
             </div>
-            <div class="muted">
-                {T['wait']}
-            </div>
+            <div class="muted">{T['wait']}</div>
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    if st.button(T["detect"], use_container_width=True):
+    st.image(image, use_container_width=True)
+
+    if st.button(
+        "🔬 " + T["detect"],
+        use_container_width=True
+    ):
 
         with st.spinner(T["detecting"]):
 
@@ -962,7 +1356,7 @@ elif st.session_state.page == "detect":
             except Exception as e:
                 st.error(f"{T['error']} {str(e)}")
 
-    if st.button(T["back"], key="detect_back"):
+    if st.button("← " + T["back"], key="detect_back"):
         st.session_state.page = "parts"
         st.rerun()
 
@@ -986,16 +1380,25 @@ elif st.session_state.page == "result":
 
     image = get_pil_image(st.session_state.image_bytes)
 
+    st.markdown(
+        f"""
+        <div class="section-card">
+            <div class="section-heading">🎯 {T['result']}</div>
+            <div class="muted">{result['part']} Analysis Completed</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
     st.image(image, use_container_width=True)
 
     st.markdown(
         f"""
         <div class="result-card">
-            <div class="section-heading">🎯 {T['result']}</div>
-            <p>{result['part']}</p>
-            <div class="muted">{T['disease']}</div>
+            <div style="font-size:34px;">🔬</div>
+            <div class="result-label">{T['disease']}</div>
             <div class="result-name">{display_name}</div>
-            <div class="muted">{T['confidence']}</div>
+            <div class="result-label">{T['confidence']}</div>
             <div class="confidence-number">{confidence:.2f}%</div>
         </div>
         """,
@@ -1008,17 +1411,18 @@ elif st.session_state.page == "result":
 
     st.markdown(
         f"""
-        <div class="section-heading">
-            ℹ️ {T['reason']}
-        </div>
         <div class="reason-card">
+            <div class="reason-title">💡 {T['reason']}</div>
             {reason}
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    if st.button(T["new_image"], use_container_width=True):
+    if st.button(
+        "🔄 " + T["new_image"],
+        use_container_width=True
+    ):
         reset_app()
         st.rerun()
 
@@ -1029,12 +1433,15 @@ elif st.session_state.page == "result":
 
 st.divider()
 
-st.caption(
-    "Tomato Disease Detection System | "
-    "AI-Based Plant Disease Classification"
-)
-
 st.markdown(
-    f'<div class="footer">Build: {APP_BUILD_ID}</div>',
+    """
+    <div class="footer">
+        🍅 Tomato Disease Detection System<br>
+        AI-Based Plant Disease Classification<br>
+        Healthy Plants • Better Harvest • A Greener Future
+    </div>
+    """,
     unsafe_allow_html=True
 )
+
+st.caption(f"Build: {APP_BUILD_ID}")
