@@ -1,3 +1,4 @@
+```python
 import os
 import io
 import hashlib
@@ -107,7 +108,11 @@ TEXT = {
         "try_again": "Try Again",
         "error": "Something went wrong while processing the image.",
         "healthy": "Healthy",
-        "language": "Language"
+        "language": "Language",
+        "back": "Back",
+        "select_part": "Select Plant Part",
+        "result": "Detection Result",
+        "not_available": "This feature is not available yet."
     },
 
     "Urdu": {
@@ -139,7 +144,11 @@ TEXT = {
         "try_again": "دوبارہ کوشش کریں",
         "error": "تصویر پر کارروائی کرتے ہوئے مسئلہ پیش آیا۔",
         "healthy": "صحت مند",
-        "language": "زبان"
+        "language": "زبان",
+        "back": "واپس",
+        "select_part": "پودے کا حصہ منتخب کریں",
+        "result": "شناخت کا نتیجہ",
+        "not_available": "یہ سہولت ابھی دستیاب نہیں ہے۔"
     }
 }
 
@@ -299,3 +308,735 @@ REASONS = {
     "unknown": {
         "English": "The model identified an unknown root condition that does not match its defined disease classes.",
         "Urdu": "ماڈل نے جڑوں کی ایسی کیفیت شناخت کی ہے جو اس کی موجودہ بیماریوں کی کلاسز سے واضح طور پر مطابقت نہیں رکھتی۔"
+    },
+    "verticillium_wilt": {
+        "English": "Caused by Verticillium fungi that infect the plant through roots and interfere with water transport.",
+        "Urdu": "یہ بیماری Verticillium فنگس کی وجہ سے ہوتی ہے جو جڑوں کے ذریعے پودے میں داخل ہو کر پانی کی ترسیل کو متاثر کرتی ہے۔"
+    }
+}
+
+
+# =========================================================
+# CUSTOM CSS
+# =========================================================
+
+st.markdown("""
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Inter', sans-serif;
+    }
+
+    .stApp {
+        background:
+            radial-gradient(circle at 10% 5%, #e8f7ed 0, transparent 28%),
+            linear-gradient(180deg, #f8fcf9 0%, #ffffff 55%, #f4faf5 100%);
+    }
+
+    #MainMenu, footer, header {
+        visibility: hidden;
+    }
+
+    .block-container {
+        max-width: 850px;
+        padding-top: 1.2rem;
+        padding-bottom: 2rem;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #0b5737, #16834f);
+        color: white;
+        padding: 30px 24px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(10, 80, 48, 0.16);
+        margin: 12px 0 22px 0;
+    }
+
+    .hero h1 {
+        color: white;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 0 0 10px 0;
+    }
+
+    .hero p {
+        color: #e5f6eb;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .section-card {
+        background: white;
+        border: 1px solid #e2eee5;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 7px 22px rgba(22, 80, 45, 0.06);
+        margin: 12px 0;
+    }
+
+    .section-heading {
+        color: #145b39;
+        font-size: 20px;
+        font-weight: 750;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .muted {
+        color: #64756a;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    div.stButton > button {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 12px;
+        border: 1px solid #16834f;
+        background: #16834f;
+        color: white;
+        font-weight: 700;
+        transition: 0.2s ease;
+    }
+
+    div.stButton > button:hover {
+        background: #0b5737;
+        border-color: #0b5737;
+        color: white;
+    }
+
+    div[data-testid="stFileUploader"] {
+        background: white;
+        border: 1px dashed #8bb99a;
+        border-radius: 14px;
+        padding: 12px;
+    }
+
+    div[data-testid="stCameraInput"] {
+        background: white;
+        border-radius: 14px;
+        padding: 10px;
+    }
+
+    .success-card {
+        background: #eaf8ef;
+        border: 1px solid #b9e4c6;
+        color: #145b39;
+        border-radius: 14px;
+        padding: 17px;
+        text-align: center;
+        font-weight: 700;
+        margin: 12px 0;
+    }
+
+    .error-card {
+        background: #fff0ef;
+        border: 1px solid #f2c5c1;
+        color: #a32d26;
+        border-radius: 14px;
+        padding: 17px;
+        text-align: center;
+        font-weight: 700;
+        margin: 12px 0;
+    }
+
+    .result-card {
+        background: white;
+        border: 1px solid #dcebe0;
+        border-radius: 18px;
+        padding: 22px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(22, 80, 45, 0.07);
+        margin: 15px 0;
+    }
+
+    .result-name {
+        color: #145b39;
+        font-size: 26px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .confidence-number {
+        color: #16834f;
+        font-size: 34px;
+        font-weight: 800;
+    }
+
+    .reason-card {
+        background: #f0f8f2;
+        border-left: 4px solid #16834f;
+        border-radius: 10px;
+        padding: 17px;
+        color: #30483a;
+        margin: 12px 0;
+        line-height: 1.7;
+    }
+
+    .footer {
+        color: #7b8a80;
+        font-size: 12px;
+        text-align: center;
+        padding-top: 12px;
+    }
+
+    div[data-testid="stImage"] img {
+        border-radius: 16px;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+
+# =========================================================
+# SESSION STATE
+# =========================================================
+
+DEFAULTS = {
+    "page": "home",
+    "language": "English",
+    "image_bytes": None,
+    "image_hash": None,
+    "validation_score": None,
+    "validation_done": False,
+    "validation_accepted": False,
+    "selected_part": None,
+    "result": None,
+    "upload_key": 0
+}
+
+for key, value in DEFAULTS.items():
+    if key not in st.session_state:
+        st.session_state[key] = value
+
+
+# =========================================================
+# LANGUAGE SELECTOR
+# =========================================================
+
+language_col1, language_col2 = st.columns([3, 1])
+
+with language_col2:
+    st.selectbox(
+        "Language",
+        ["English", "Urdu"],
+        key="language"
+    )
+
+lang = st.session_state.language
+T = TEXT[lang]
+
+
+# =========================================================
+# HEADER
+# =========================================================
+
+st.markdown(
+    f"""
+    <div class="hero">
+        <h1>🍅 {T['title']}</h1>
+        <p>{T['subtitle']}</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# =========================================================
+# HELPER FUNCTIONS
+# =========================================================
+
+def reset_app():
+    st.session_state.page = "home"
+    st.session_state.image_bytes = None
+    st.session_state.image_hash = None
+    st.session_state.validation_score = None
+    st.session_state.validation_done = False
+    st.session_state.validation_accepted = False
+    st.session_state.selected_part = None
+    st.session_state.result = None
+    st.session_state.upload_key += 1
+
+
+def get_image_hash(image_bytes):
+    return hashlib.sha256(image_bytes).hexdigest()
+
+
+def get_pil_image(image_bytes):
+    image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    return image
+
+
+def prepare_mobilenet_image(image, size=(224, 224)):
+    image = image.resize(size)
+    array = np.array(image, dtype=np.float32)
+    array = np.expand_dims(array, axis=0)
+    return preprocess_input(array)
+
+
+def prepare_scaled_image(image, size=(224, 224)):
+    image = image.resize(size)
+    array = np.array(image, dtype=np.float32) / 255.0
+    array = np.expand_dims(array, axis=0)
+    return array
+
+
+# =========================================================
+# MODEL LOADING
+# =========================================================
+
+@st.cache_resource
+def load_validator():
+    path = os.path.join(MODEL_DIR, "binary_validator_best.keras")
+    return tf.keras.models.load_model(path, compile=False)
+
+
+@st.cache_resource
+def load_leaf_model():
+    path = os.path.join(MODEL_DIR, "tomato_mobilenetv2_phase1_final.keras")
+    return tf.keras.models.load_model(path, compile=False)
+
+
+@st.cache_resource
+def load_fruit_model():
+    path = os.path.join(MODEL_DIR, "fruit_best_model.keras")
+    return tf.keras.models.load_model(path, compile=False)
+
+
+@st.cache_resource
+def load_root_model():
+    path = os.path.join(MODEL_DIR, "root_best.pt")
+    return YOLO(path)
+
+
+# =========================================================
+# IMAGE VALIDATION
+# =========================================================
+
+def validate_tomato_image(image):
+    model = load_validator()
+
+    processed = prepare_mobilenet_image(image)
+    prediction = model.predict(processed, verbose=0)
+
+    score = float(np.array(prediction).reshape(-1)[0])
+
+    accepted = score >= VALIDATION_THRESHOLD
+
+    return score, accepted
+
+
+# =========================================================
+# LEAF CLASSIFICATION
+# =========================================================
+
+def predict_leaf(image):
+    model = load_leaf_model()
+
+    processed = prepare_mobilenet_image(image)
+    prediction = model.predict(processed, verbose=0)
+
+    probabilities = np.array(prediction).reshape(-1)
+
+    if len(probabilities) != len(LEAF_CLASSES):
+        raise ValueError(
+            f"Leaf model returned {len(probabilities)} outputs, "
+            f"but {len(LEAF_CLASSES)} classes are configured."
+        )
+
+    index = int(np.argmax(probabilities))
+
+    return (
+        LEAF_CLASSES[index],
+        float(probabilities[index]) * 100
+    )
+
+
+# =========================================================
+# FRUIT CLASSIFICATION
+# =========================================================
+
+def predict_fruit(image):
+    model = load_fruit_model()
+
+    processed = prepare_scaled_image(image)
+    prediction = model.predict(processed, verbose=0)
+
+    probabilities = np.array(prediction).reshape(-1)
+
+    if len(probabilities) != len(FRUIT_CLASSES):
+        raise ValueError(
+            f"Fruit model returned {len(probabilities)} outputs, "
+            f"but {len(FRUIT_CLASSES)} classes are configured."
+        )
+
+    index = int(np.argmax(probabilities))
+
+    return (
+        FRUIT_CLASSES[index],
+        float(probabilities[index]) * 100
+    )
+
+
+# =========================================================
+# ROOT CLASSIFICATION
+# =========================================================
+
+def predict_root(image):
+    model = load_root_model()
+
+    results = model.predict(
+        source=image,
+        conf=ROOT_CONFIDENCE_THRESHOLD,
+        verbose=False
+    )
+
+    if not results or results[0].probs is None:
+        return "unknown", 0.0
+
+    probabilities = results[0].probs.data.cpu().numpy()
+
+    index = int(np.argmax(probabilities))
+    confidence = float(probabilities[index]) * 100
+
+    disease = ROOT_CLASSES.get(index, "unknown")
+
+    return disease, confidence
+
+
+# =========================================================
+# REASON LOOKUP
+# =========================================================
+
+def get_reason(disease):
+    reason_data = REASONS.get(disease)
+
+    if reason_data:
+        return reason_data.get(lang, reason_data.get("English", ""))
+
+    if lang == "Urdu":
+        return "اس بیماری کی وجہ سے متعلق معلومات فی الحال دستیاب نہیں ہیں۔"
+
+    return "Information about the cause of this condition is currently unavailable."
+
+
+# =========================================================
+# HOME PAGE
+# =========================================================
+
+if st.session_state.page == "home":
+
+    st.markdown(
+        f"""
+        <div class="section-card">
+            <div class="section-heading">🌱 {T['upload']} / {T['camera']}</div>
+            <div class="muted">{T['subtitle']}</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    upload_col, camera_col = st.columns(2)
+
+    with upload_col:
+        st.markdown("### 📁 " + T["upload"])
+
+        uploaded_file = st.file_uploader(
+            T["upload"],
+            type=["jpg", "jpeg", "png"],
+            key=f"upload_{st.session_state.upload_key}",
+            label_visibility="collapsed"
+        )
+
+        if uploaded_file is not None:
+            image_bytes = uploaded_file.getvalue()
+
+            st.session_state.image_bytes = image_bytes
+            st.session_state.image_hash = get_image_hash(image_bytes)
+            st.session_state.validation_done = False
+            st.session_state.validation_accepted = False
+            st.session_state.selected_part = None
+            st.session_state.result = None
+            st.session_state.page = "preview"
+            st.rerun()
+
+    with camera_col:
+        st.markdown("### 📷 " + T["camera"])
+
+        camera_file = st.camera_input(
+            T["camera"],
+            key="camera_input"
+        )
+
+        if camera_file is not None:
+            image_bytes = camera_file.getvalue()
+
+            st.session_state.image_bytes = image_bytes
+            st.session_state.image_hash = get_image_hash(image_bytes)
+            st.session_state.validation_done = False
+            st.session_state.validation_accepted = False
+            st.session_state.selected_part = None
+            st.session_state.result = None
+            st.session_state.page = "preview"
+            st.rerun()
+
+
+# =========================================================
+# IMAGE PREVIEW AND VALIDATION PAGE
+# =========================================================
+
+elif st.session_state.page == "preview":
+
+    st.markdown(
+        f'<div class="section-heading">{T["preview"]}</div>',
+        unsafe_allow_html=True
+    )
+
+    image = get_pil_image(st.session_state.image_bytes)
+
+    st.image(image, use_container_width=True)
+
+    if st.button(T["validate"], use_container_width=True):
+
+        with st.spinner(T["validating"]):
+            try:
+                score, accepted = validate_tomato_image(image)
+
+                st.session_state.validation_score = score
+                st.session_state.validation_done = True
+                st.session_state.validation_accepted = accepted
+
+                if accepted:
+                    st.session_state.page = "parts"
+                else:
+                    st.session_state.page = "rejected"
+
+                st.rerun()
+
+            except Exception as e:
+                st.error(f"{T['error']} {str(e)}")
+
+    if st.button(T["back"], key="preview_back"):
+        reset_app()
+        st.rerun()
+
+
+# =========================================================
+# REJECTED IMAGE PAGE
+# =========================================================
+
+elif st.session_state.page == "rejected":
+
+    image = get_pil_image(st.session_state.image_bytes)
+
+    st.image(image, use_container_width=True)
+
+    st.markdown(
+        f"""
+        <div class="error-card">
+            ❌ {T['invalid']}<br><br>
+            {T['invalid_sub']}
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    score = st.session_state.validation_score
+
+    if score is not None:
+        st.metric(T["score"], f"{score * 100:.2f}%")
+
+    if st.button(T["try_again"], use_container_width=True):
+        reset_app()
+        st.rerun()
+
+
+# =========================================================
+# PLANT PART SELECTION PAGE
+# =========================================================
+
+elif st.session_state.page == "parts":
+
+    image = get_pil_image(st.session_state.image_bytes)
+
+    st.image(image, use_container_width=True)
+
+    st.markdown(
+        f"""
+        <div class="success-card">
+            ✅ {T['valid']}
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    score = st.session_state.validation_score
+
+    if score is not None:
+        st.metric(T["score"], f"{score * 100:.2f}%")
+
+    st.markdown(
+        f'<div class="section-heading">{T["part_question"]}</div>',
+        unsafe_allow_html=True
+    )
+
+    part_col1, part_col2 = st.columns(2)
+
+    with part_col1:
+        if st.button("🍃 " + T["leaf"], use_container_width=True):
+            st.session_state.selected_part = "Leaf"
+            st.session_state.page = "detect"
+            st.rerun()
+
+        if st.button("🍅 " + T["fruit"], use_container_width=True):
+            st.session_state.selected_part = "Fruit"
+            st.session_state.page = "detect"
+            st.rerun()
+
+    with part_col2:
+        if st.button("🌿 " + T["stem"], use_container_width=True):
+            st.warning(T["stem_unavailable"])
+
+        if st.button("🌱 " + T["root"], use_container_width=True):
+            st.session_state.selected_part = "Root"
+            st.session_state.page = "detect"
+            st.rerun()
+
+    if st.button(T["new_image"], use_container_width=True):
+        reset_app()
+        st.rerun()
+
+
+# =========================================================
+# DISEASE DETECTION PAGE
+# =========================================================
+
+elif st.session_state.page == "detect":
+
+    image = get_pil_image(st.session_state.image_bytes)
+
+    st.image(image, use_container_width=True)
+
+    selected_part = st.session_state.selected_part
+
+    st.markdown(
+        f"""
+        <div class="section-card">
+            <div class="section-heading">
+                {T['select_part']}: {selected_part}
+            </div>
+            <div class="muted">
+                {T['wait']}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    if st.button(T["detect"], use_container_width=True):
+
+        with st.spinner(T["detecting"]):
+
+            try:
+                if selected_part == "Leaf":
+                    disease, confidence = predict_leaf(image)
+
+                elif selected_part == "Fruit":
+                    disease, confidence = predict_fruit(image)
+
+                elif selected_part == "Root":
+                    disease, confidence = predict_root(image)
+
+                else:
+                    raise ValueError("Invalid plant part selected.")
+
+                st.session_state.result = {
+                    "disease": disease,
+                    "confidence": confidence,
+                    "part": selected_part
+                }
+
+                st.session_state.page = "result"
+                st.rerun()
+
+            except Exception as e:
+                st.error(f"{T['error']} {str(e)}")
+
+    if st.button(T["back"], key="detect_back"):
+        st.session_state.page = "parts"
+        st.rerun()
+
+
+# =========================================================
+# FINAL RESULT PAGE
+# =========================================================
+
+elif st.session_state.page == "result":
+
+    result = st.session_state.result
+
+    if result is None:
+        st.session_state.page = "home"
+        st.rerun()
+
+    disease = result["disease"]
+    confidence = result["confidence"]
+    display_name = DISPLAY_NAMES.get(disease, disease)
+    reason = get_reason(disease)
+
+    image = get_pil_image(st.session_state.image_bytes)
+
+    st.image(image, use_container_width=True)
+
+    st.markdown(
+        f"""
+        <div class="result-card">
+            <div class="section-heading">🎯 {T['result']}</div>
+            <p>{result['part']}</p>
+            <div class="muted">{T['disease']}</div>
+            <div class="result-name">{display_name}</div>
+            <div class="muted">{T['confidence']}</div>
+            <div class="confidence-number">{confidence:.2f}%</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.progress(
+        min(max(confidence / 100, 0.0), 1.0)
+    )
+
+    st.markdown(
+        f"""
+        <div class="section-heading">
+            ℹ️ {T['reason']}
+        </div>
+        <div class="reason-card">
+            {reason}
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    if st.button(T["new_image"], use_container_width=True):
+        reset_app()
+        st.rerun()
+
+
+# =========================================================
+# FOOTER
+# =========================================================
+
+st.divider()
+
+st.caption(
+    "Tomato Disease Detection System | "
+    "AI-Based Plant Disease Classification"
+)
+
+st.markdown(
+    f'<div class="footer">Build: {APP_BUILD_ID}</div>',
+    unsafe_allow_html=True
+)
+```
