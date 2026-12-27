@@ -1,4 +1,4 @@
-
+```python
 import os
 import io
 import hashlib
@@ -23,8 +23,7 @@ st.set_page_config(
 BASE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE, "models")
 
-# Strict temporary threshold.
-# A score of 53.1% will be rejected.
+# A score below 90% MUST be rejected.
 VALIDATION_THRESHOLD = 0.90
 
 ROOT_CONFIDENCE_THRESHOLD = 0.25
@@ -83,7 +82,7 @@ TEXT = {
         "subtitle": "AI-powered tomato plant disease detection system",
         "upload": "Upload Image",
         "camera": "Camera",
-        "select_image": "Select a tomato plant image",
+        "select_image": "Choose your tomato plant image",
         "validate": "Validate Image",
         "valid": "Tomato plant image accepted.",
         "invalid": "This is a non-tomato image, please upload correct image.",
@@ -94,16 +93,14 @@ TEXT = {
         "root": "Root",
         "detect": "Detect Disease",
         "unavailable": "Stem detection is unavailable because no Stem model has been trained.",
-        "result": "Detection Result",
         "disease": "Disease Name",
         "confidence": "Confidence Score",
         "reason": "Why does this disease occur?",
         "validating": "Validating image...",
         "analysing": "Analysing image...",
         "new_image": "Choose Another Image",
-        "back": "Back",
         "error": "An error occurred",
-        "no_root": "No root disease was detected. Please try a clearer root image.",
+        "no_root": "No root disease was detected. Please try a clearer image.",
         "not_available": "Disease information is not available.",
         "footer": "Academic AI Project | Tomato Disease Detection System"
     },
@@ -123,16 +120,14 @@ TEXT = {
         "root": "جڑ",
         "detect": "بیماری کی شناخت کریں",
         "unavailable": "تنے کی شناخت دستیاب نہیں کیونکہ اس کے لیے ماڈل تربیت یافتہ نہیں۔",
-        "result": "شناخت کا نتیجہ",
         "disease": "بیماری کا نام",
         "confidence": "اعتماد کا اسکور",
         "reason": "یہ بیماری کیوں پیدا ہوتی ہے؟",
         "validating": "تصویر کی تصدیق کی جا رہی ہے...",
         "analysing": "تصویر کا تجزیہ کیا جا رہا ہے...",
         "new_image": "نئی تصویر منتخب کریں",
-        "back": "واپس",
         "error": "خرابی پیش آگئی",
-        "no_root": "جڑ کی کوئی بیماری شناخت نہیں ہوئی۔ براہِ کرم زیادہ واضح تصویر آزمائیں۔",
+        "no_root": "جڑ کی کوئی بیماری شناخت نہیں ہوئی۔ زیادہ واضح تصویر آزمائیں۔",
         "not_available": "اس بیماری کی وجہ سے متعلق معلومات دستیاب نہیں۔",
         "footer": "تعلیمی مصنوعی ذہانت کا منصوبہ | ٹماٹر کی بیماریوں کی شناخت"
     }
@@ -144,74 +139,23 @@ TEXT = {
 # =========================================================
 
 DISPLAY_NAMES = {
-    "Blossom_end_rot": (
-        "Blossom-end Rot",
-        "پھول والے سرے کا سڑاؤ"
-    ),
-    "Early_Blight": (
-        "Early Blight",
-        "ابتدائی جھلساؤ"
-    ),
-    "Late_Blight": (
-        "Late Blight",
-        "پچھیتی جھلساؤ"
-    ),
-    "fusarium_crown_rot": (
-        "Fusarium Crown Rot",
-        "فیوزیریم سے نچلے تنے کا سڑاؤ"
-    ),
-    "fusarium_wilt": (
-        "Fusarium Wilt",
-        "فیوزیریم سے مرجھاؤ"
-    ),
-    "healthy_root": (
-        "Healthy Root",
-        "صحت مند جڑ"
-    ),
-    "phytophthora_rot": (
-        "Phytophthora Root Rot",
-        "فائٹوفتھورا سے جڑوں کا سڑاؤ"
-    ),
-    "pythium_root_rot": (
-        "Pythium Root Rot",
-        "پائتھیم سے جڑوں کا سڑاؤ"
-    ),
-    "rhizoctonia_rot": (
-        "Rhizoctonia Rot",
-        "رائزوکٹونیا سے جڑوں کا سڑاؤ"
-    ),
-    "root_knot_nematode": (
-        "Root-knot Nematode",
-        "جڑوں میں گانٹھ پیدا کرنے والا نیماٹوڈ"
-    ),
-    "verticillium_wilt": (
-        "Verticillium Wilt",
-        "ورٹیسیلیم سے مرجھاؤ"
-    ),
-    "Tomato Yellow Leaf Curl Virus": (
-        "Tomato Yellow Leaf Curl Virus",
-        "ٹماٹر کے پتوں کے مڑنے کا وائرس"
-    ),
-    "Tomato Mosaic Virus": (
-        "Tomato Mosaic Virus",
-        "ٹماٹر موزیک وائرس"
-    ),
-    "Septoria Leaf Spot": (
-        "Septoria Leaf Spot",
-        "سیپٹوریا پتوں کے دھبے"
-    ),
-    "Leaf Miner Damage": (
-        "Leaf Miner Damage",
-        "پتوں میں سرنگ بنانے والے کیڑے کا نقصان"
-    ),
-    "Whitefly Damage": (
-        "Whitefly Damage",
-        "سفید مکھی کا نقصان"
-    ),
-    "Spider Mites": (
-        "Spider Mite Damage",
-        "مائٹس کا نقصان"
-    )
+    "Blossom_end_rot": ("Blossom-end Rot", "پھول والے سرے کا سڑاؤ"),
+    "Early_Blight": ("Early Blight", "ابتدائی جھلساؤ"),
+    "Late_Blight": ("Late Blight", "پچھیتی جھلساؤ"),
+    "fusarium_crown_rot": ("Fusarium Crown Rot", "فیوزیریم سے نچلے تنے کا سڑاؤ"),
+    "fusarium_wilt": ("Fusarium Wilt", "فیوزیریم سے مرجھاؤ"),
+    "healthy_root": ("Healthy Root", "صحت مند جڑ"),
+    "phytophthora_rot": ("Phytophthora Root Rot", "فائٹوفتھورا سے جڑوں کا سڑاؤ"),
+    "pythium_root_rot": ("Pythium Root Rot", "پائتھیم سے جڑوں کا سڑاؤ"),
+    "rhizoctonia_rot": ("Rhizoctonia Rot", "رائزوکٹونیا سے جڑوں کا سڑاؤ"),
+    "root_knot_nematode": ("Root-knot Nematode", "جڑوں میں گانٹھ پیدا کرنے والا نیماٹوڈ"),
+    "verticillium_wilt": ("Verticillium Wilt", "ورٹیسیلیم سے مرجھاؤ"),
+    "Tomato Yellow Leaf Curl Virus": ("Tomato Yellow Leaf Curl Virus", "ٹماٹر کے پتوں کے مڑنے کا وائرس"),
+    "Tomato Mosaic Virus": ("Tomato Mosaic Virus", "ٹماٹر موزیک وائرس"),
+    "Septoria Leaf Spot": ("Septoria Leaf Spot", "سیپٹوریا پتوں کے دھبے"),
+    "Leaf Miner Damage": ("Leaf Miner Damage", "پتوں میں سرنگ بنانے والے کیڑے کا نقصان"),
+    "Whitefly Damage": ("Whitefly Damage", "سفید مکھی کا نقصان"),
+    "Spider Mites": ("Spider Mite Damage", "مائٹس کا نقصان")
 }
 
 
@@ -221,7 +165,7 @@ DISPLAY_NAMES = {
 
 REASONS = {
     "Bacterial Spot": (
-        "Bacterial infection causing dark spots on leaves.",
+        "Bacterial infection causes dark spots on leaves.",
         "بیکٹیریا کا انفیکشن پتوں پر سیاہ دھبے پیدا کرتا ہے۔"
     ),
     "Early Blight": (
@@ -258,7 +202,7 @@ REASONS = {
     ),
     "Target Spot": (
         "Fungal infection and favourable moisture conditions.",
-        "فنگس کا انفیکشن اور نمی والے موزوں حالات اس بیماری کا سبب بنتے ہیں۔"
+        "فنگس کا انفیکشن اور نمی والے حالات اس بیماری کا سبب بنتے ہیں۔"
     ),
     "Tomato Mosaic Virus": (
         "The virus spreads through infected plant material and contaminated tools.",
@@ -348,7 +292,6 @@ def display_name(name, language):
         name,
         (name.replace("_", " "), name.replace("_", " "))
     )
-
     return english if language == "English" else urdu
 
 
@@ -357,14 +300,20 @@ def get_reason(name, language):
         return TEXT[language]["not_available"]
 
     reason = REASONS[name]
-
     return reason[0] if language == "English" else reason[1]
 
 
+def get_image():
+    return Image.open(
+        io.BytesIO(st.session_state["image_bytes"])
+    ).convert("RGB")
+
+
 def reset_application():
-    keys = [
-        "stage",
-        "input_mode",
+    st.session_state["stage"] = "upload"
+    st.session_state["input_mode"] = None
+
+    for key in [
         "image_bytes",
         "image_hash",
         "validation_done",
@@ -373,22 +322,12 @@ def reset_application():
         "prediction",
         "confidence",
         "prediction_part",
-        "upload_version",
-        "camera_version"
-    ]
-
-    for key in keys:
+        "root_image"
+    ]:
         st.session_state.pop(key, None)
 
-    st.session_state["stage"] = "upload"
-    st.session_state["upload_version"] = 0
-    st.session_state["camera_version"] = 0
-
-
-def get_image():
-    return Image.open(
-        io.BytesIO(st.session_state["image_bytes"])
-    ).convert("RGB")
+    st.session_state["upload_version"] += 1
+    st.session_state["camera_version"] += 1
 
 
 # =========================================================
@@ -422,7 +361,6 @@ def load_models():
 # =========================================================
 
 def prepare_image(image):
-
     return np.asarray(
         image.convert("RGB").resize((224, 224)),
         dtype=np.float32
@@ -436,26 +374,18 @@ def prepare_image(image):
 def validate_tomato(image, validator):
 
     arr = prepare_image(image)
-
     arr = preprocess_input(arr.copy())
-
     arr = np.expand_dims(arr, axis=0)
 
-    prediction = validator.predict(
-        arr,
-        verbose=0
-    )
+    prediction = validator.predict(arr, verbose=0)
 
-    score = float(
-        np.asarray(prediction).reshape(-1)[0]
-    )
+    score = float(np.asarray(prediction).reshape(-1)[0])
 
     if not np.isfinite(score) or score < 0 or score > 1:
         raise ValueError("Invalid validator prediction score.")
 
-    # IMPORTANT:
-    # Images below 90% are rejected.
-    # A 53.1% image cannot pass this condition.
+    # Positive class is VALID TOMATO.
+    # Reject every image below the configured threshold.
 
     valid = score >= VALIDATION_THRESHOLD
 
@@ -475,15 +405,10 @@ def classify_image(image, model, classes, use_preprocessing):
 
     arr = np.expand_dims(arr, axis=0)
 
-    prediction = model.predict(
-        arr,
-        verbose=0
-    )[0]
+    prediction = model.predict(arr, verbose=0)[0]
 
     if len(prediction) != len(classes):
-        raise ValueError(
-            "Model output does not match the disease classes."
-        )
+        raise ValueError("Model output does not match disease classes.")
 
     if not np.all(np.isfinite(prediction)):
         raise ValueError("Invalid classification prediction.")
@@ -494,11 +419,14 @@ def classify_image(image, model, classes, use_preprocessing):
 
 
 # =========================================================
-# INITIAL SESSION STATE
+# SESSION STATE
 # =========================================================
 
 if "stage" not in st.session_state:
     st.session_state["stage"] = "upload"
+
+if "input_mode" not in st.session_state:
+    st.session_state["input_mode"] = None
 
 if "upload_version" not in st.session_state:
     st.session_state["upload_version"] = 0
@@ -508,7 +436,7 @@ if "camera_version" not in st.session_state:
 
 
 # =========================================================
-# APPLICATION HEADER
+# HEADER
 # =========================================================
 
 st.title("🍅 Tomato Disease Detection System")
@@ -526,7 +454,7 @@ st.divider()
 
 
 # =========================================================
-# PAGE 1: UPLOAD IMAGE OR CAMERA
+# PAGE 1: UPLOAD OR CAMERA
 # =========================================================
 
 if st.session_state["stage"] == "upload":
@@ -534,26 +462,18 @@ if st.session_state["stage"] == "upload":
     col1, col2 = st.columns(2)
 
     with col1:
-        if st.button(
-            t["upload"],
-            use_container_width=True
-        ):
+        if st.button(t["upload"], use_container_width=True):
             st.session_state["input_mode"] = "upload"
             st.rerun()
 
     with col2:
-        if st.button(
-            t["camera"],
-            use_container_width=True
-        ):
+        if st.button(t["camera"], use_container_width=True):
             st.session_state["input_mode"] = "camera"
             st.rerun()
 
-    input_mode = st.session_state.get("input_mode")
+    # Only the selected input widget is displayed.
 
-    # Only show the selected input widget.
-
-    if input_mode == "upload":
+    if st.session_state["input_mode"] == "upload":
 
         uploaded = st.file_uploader(
             t["select_image"],
@@ -562,7 +482,6 @@ if st.session_state["stage"] == "upload":
         )
 
         if uploaded is not None:
-
             try:
                 image_bytes = uploaded.getvalue()
 
@@ -577,13 +496,12 @@ if st.session_state["stage"] == "upload":
                 ).hexdigest()
 
                 st.session_state["stage"] = "validation"
-
                 st.rerun()
 
             except Exception as e:
                 st.error(f"{t['error']}: {e}")
 
-    elif input_mode == "camera":
+    elif st.session_state["input_mode"] == "camera":
 
         camera_image = st.camera_input(
             t["camera"],
@@ -591,7 +509,6 @@ if st.session_state["stage"] == "upload":
         )
 
         if camera_image is not None:
-
             try:
                 image_bytes = camera_image.getvalue()
 
@@ -606,7 +523,6 @@ if st.session_state["stage"] == "upload":
                 ).hexdigest()
 
                 st.session_state["stage"] = "validation"
-
                 st.rerun()
 
             except Exception as e:
@@ -614,7 +530,7 @@ if st.session_state["stage"] == "upload":
 
 
 # =========================================================
-# PAGE 2: IMAGE VALIDATION
+# PAGE 2: VALIDATE IMAGE
 # =========================================================
 
 elif st.session_state["stage"] == "validation":
@@ -625,10 +541,7 @@ elif st.session_state["stage"] == "validation":
 
     image = get_image()
 
-    st.image(
-        image,
-        use_container_width=True
-    )
+    st.image(image, use_container_width=True)
 
     if st.button(
         t["validate"],
@@ -637,7 +550,6 @@ elif st.session_state["stage"] == "validation":
     ):
 
         with st.spinner(t["validating"]):
-
             try:
                 validator, _, _, _ = load_models()
 
@@ -649,7 +561,8 @@ elif st.session_state["stage"] == "validation":
                 st.session_state["validation_score"] = score
                 st.session_state["validation_done"] = bool(valid)
 
-                if valid:
+                # Extra protection: do not trust only the boolean.
+                if score >= VALIDATION_THRESHOLD and valid:
                     st.session_state["stage"] = "part"
                 else:
                     st.session_state["stage"] = "rejected"
@@ -658,11 +571,6 @@ elif st.session_state["stage"] == "validation":
 
             except Exception as e:
                 st.error(f"{t['error']}: {e}")
-
-    if st.button(t["back"]):
-        st.session_state["stage"] = "upload"
-        st.session_state.pop("input_mode", None)
-        st.rerun()
 
 
 # =========================================================
@@ -673,10 +581,11 @@ elif st.session_state["stage"] == "rejected":
 
     st.error(t["invalid"])
 
-    st.metric(
-        "Tomato Validation Score",
-        f"{st.session_state['validation_score']:.2%}"
-    )
+    if "validation_score" in st.session_state:
+        st.metric(
+            "Tomato Validation Score",
+            f"{st.session_state['validation_score']:.2%}"
+        )
 
     if st.button(
         t["new_image"],
@@ -688,21 +597,29 @@ elif st.session_state["stage"] == "rejected":
 
 
 # =========================================================
-# PAGE 3: SELECT TOMATO PLANT PART
+# PAGE 3: SELECT PLANT PART
 # =========================================================
 
 elif st.session_state["stage"] == "part":
 
+    # SECURITY GATE:
+    # Even if an old session tries to open this page,
+    # an unvalidated or low-score image is rejected.
+
+    score = st.session_state.get("validation_score", 0)
+    validation_done = st.session_state.get("validation_done", False)
+
+    if not validation_done or score < VALIDATION_THRESHOLD:
+        st.session_state["stage"] = "rejected"
+        st.rerun()
+
     image = get_image()
 
-    st.image(
-        image,
-        use_container_width=True
-    )
+    st.image(image, use_container_width=True)
 
     st.success(t["valid"])
 
-    st.write(f"**{t['part']}**")
+    st.markdown(f"**{t['part']}**")
 
     part_labels = {
         "Leaf": t["leaf"],
@@ -712,7 +629,7 @@ elif st.session_state["stage"] == "part":
     }
 
     selected_part = st.radio(
-        t["part"],
+        "Plant Part",
         list(part_labels.keys()),
         horizontal=True,
         format_func=lambda x: part_labels[x],
@@ -734,16 +651,14 @@ elif st.session_state["stage"] == "part":
         ):
 
             with st.spinner(t["analysing"]):
-
                 try:
-
                     _, leaf_model, fruit_model, root_model = load_models()
 
                     name = None
                     confidence = None
+                    root_image = None
 
-                    # LEAF MODEL
-
+                    # LEAF
                     if selected_part == "Leaf":
 
                         name, confidence = classify_image(
@@ -753,8 +668,7 @@ elif st.session_state["stage"] == "part":
                             True
                         )
 
-                    # FRUIT MODEL
-
+                    # FRUIT
                     elif selected_part == "Fruit":
 
                         name, confidence = classify_image(
@@ -764,8 +678,7 @@ elif st.session_state["stage"] == "part":
                             False
                         )
 
-                    # ROOT MODEL
-
+                    # ROOT
                     elif selected_part == "Root":
 
                         result = root_model.predict(
@@ -797,31 +710,27 @@ elif st.session_state["stage"] == "part":
                                 "unknown"
                             )
 
+                            root_image = result.plot()
+
                     st.session_state["prediction"] = name
                     st.session_state["confidence"] = confidence
                     st.session_state["prediction_part"] = selected_part
+                    st.session_state["root_image"] = root_image
 
                     st.session_state["stage"] = "result"
-
                     st.rerun()
 
                 except Exception as e:
                     st.error(f"{t['error']}: {e}")
 
-    if st.button(t["back"]):
-        st.session_state["stage"] = "upload"
-        st.session_state.pop("input_mode", None)
-        st.rerun()
-
 
 # =========================================================
-# PAGE 4: FINAL RESULT
+# PAGE 4: RESULT
 # =========================================================
 
 elif st.session_state["stage"] == "result":
 
     name = st.session_state.get("prediction")
-
     confidence = st.session_state.get("confidence")
 
     if name is None:
@@ -830,16 +739,13 @@ elif st.session_state["stage"] == "result":
 
     else:
 
-        st.subheader(t["result"])
-
         st.markdown(f"**{t['disease']}**")
 
-        st.markdown(
-            f"## {display_name(name, language)}"
+        st.subheader(
+            display_name(name, language)
         )
 
         if confidence is not None:
-
             st.metric(
                 t["confidence"],
                 f"{confidence:.2%}"
@@ -850,8 +756,6 @@ elif st.session_state["stage"] == "result":
         st.write(
             get_reason(name, language)
         )
-
-    st.divider()
 
     if st.button(
         t["new_image"],
@@ -869,3 +773,4 @@ elif st.session_state["stage"] == "result":
 st.divider()
 
 st.caption(t["footer"])
+```
