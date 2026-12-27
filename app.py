@@ -415,7 +415,7 @@ def validate_tomato(image, validator):
     arr = preprocess_input(arr.copy())
     arr = np.expand_dims(arr, axis=0)
     score = float(validator.predict(arr, verbose=0)[0][0])
-    return score, score >= 0.10
+    return score, score >= 0.50
 
 def classify_image(image, model, classes, use_preprocessing):
     arr = prepare_image(image)
